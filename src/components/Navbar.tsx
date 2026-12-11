@@ -13,6 +13,8 @@ const links = [
   { href: "/#experience", label: "Experience" },
 ];
 
+const coot = { href: "/coot/", label: "Coot", logo: "/coot-logo.png" };
+
 const path = window.location.pathname;
 
 function isCurrent(href: string) {
@@ -48,6 +50,14 @@ export default function Navbar() {
                   {link.label}
                 </a>
               ))}
+              <a
+                href={coot.href}
+                aria-current={isCurrent(coot.href) ? "page" : undefined}
+                className="btn -ml-1 border border-line py-1.5 pl-2 pr-3 text-ink hover:border-accent hover:bg-surface aria-[current=page]:border-accent"
+              >
+                <img src={coot.logo} alt="" className="h-6 w-6" />
+                {coot.label}
+              </a>
             </nav>
 
             <a
@@ -77,6 +87,15 @@ export default function Navbar() {
                   {link.label}
                 </DisclosureButton>
               ))}
+              <DisclosureButton
+                as="a"
+                href={coot.href}
+                aria-current={isCurrent(coot.href) ? "page" : undefined}
+                className="mt-2 inline-flex items-center gap-2 self-start rounded-md border border-line py-2 pl-2 pr-4 text-base font-medium text-ink transition-colors hover:border-accent aria-[current=page]:border-accent"
+              >
+                <img src={coot.logo} alt="" className="h-7 w-7" />
+                {coot.label}
+              </DisclosureButton>
             </nav>
           </DisclosurePanel>
         </>

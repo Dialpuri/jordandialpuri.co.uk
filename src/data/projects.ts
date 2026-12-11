@@ -32,6 +32,7 @@ export const projects: Project[] = [
         url: "https://www2.mrc-lmb.cam.ac.uk/personal/pemsley/coot/",
       },
       { label: "Source", url: "https://github.com/pemsley/coot" },
+      { label: "Command guide", url: "/coot/" },
     ],
   },
   {

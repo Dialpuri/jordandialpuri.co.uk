@@ -7,11 +7,12 @@ export default defineConfig({
   base: "",
   build: {
     rollupOptions: {
-      // One entry per page. `presentations/index.html` is built so the talks
-      // page is served at /presentations/ without any client-side routing.
+      // One entry per page, so /presentations/ and /coot/ are served
+      // without any client-side routing.
       input: {
         main: "index.html",
         presentations: "presentations/index.html",
+        coot: "coot/index.html",
       },
     },
   },

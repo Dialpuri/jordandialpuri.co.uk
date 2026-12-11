@@ -79,8 +79,9 @@ function ProjectCard({ project }: { project: Project }) {
           <a
             key={link.url}
             href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(link.url.startsWith("/")
+              ? {}
+              : { target: "_blank", rel: "noopener noreferrer" })}
             aria-label={`${project.name}: ${link.label}`}
             className="inline-flex items-center gap-1 rounded-md text-sm font-semibold text-accent hover:underline"
           >
