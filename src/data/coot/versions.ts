@@ -16,12 +16,6 @@ export const development = "development";
 export const developmentVersion = index.development;
 export const releases: CootRelease[] = index.releases;
 
-// Each release is its own chunk, fetched only when it is chosen.
-const loaders = import.meta.glob<CommandCategory[]>(
-  ["./versions/*.json", "!./versions/index.json"],
-  { import: "default" },
-);
-
 /** Releases before 1.4 had the command terminal as an early preview. */
 export function isAlpha(id: string) {
   const [major = 0, minor = 0] = id.split(".").map(Number);
@@ -34,9 +28,12 @@ export function findRelease(id: string | null) {
 
 export async function loadVersion(id: string): Promise<CommandCategory[]> {
   if (id === development) return commandCategories;
-  const load = loaders[`./versions/${id}.json`];
-  if (!load) throw new Error(`No saved Coot release ${id}`);
-  return load();
+  if (!findRelease(id)) throw new Error(`No saved Coot release ${id}`);
+  // Each release is its own chunk, fetched only when it is chosen.
+  const release = (await import(`./versions/${id}.json`)) as {
+    default: CommandCategory[];
+  };
+  return release.default;
 }
 
 export function formatVersionDate(iso: string) {
