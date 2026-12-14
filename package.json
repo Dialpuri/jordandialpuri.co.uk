@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && rm -rf dist/404.html dist/404 dist/_not-found",
+    "build": "next build && rm -rf dist/404 dist/_not-found",
     "lint": "eslint .",
     "preview": "python3 -m http.server 4173 --directory dist",
     "sync:coot": "python3 scripts/sync-coot-commands.py"
