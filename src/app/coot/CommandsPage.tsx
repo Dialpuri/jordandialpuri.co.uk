@@ -83,6 +83,9 @@ export default function CommandsPage() {
     const requested = findRelease(
       new URLSearchParams(window.location.search).get("version"),
     );
+    // The query string only exists in the browser, so this has to happen
+    // after hydration rather than during the first render.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (requested) setVersionId(requested.id);
   }, []);
   // The list on screen, kept until the chosen version has loaded.
