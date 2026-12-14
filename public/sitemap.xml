@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- One entry per page. Add new pages here as well as to vite.config.ts. -->
+<!-- One entry per page. Add new pages here as well as to src/app. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jordandialpuri.co.uk/</loc>

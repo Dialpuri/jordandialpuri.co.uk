@@ -36,16 +36,14 @@ Most of the content comes from Coot itself, so the site has to be **synced** whe
 The Coot work is spread across a few folders, following the rest of the site's layout:
 
 ```
-coot/index.html                 HTML entry for /coot/ (title, meta, Umami tag)
-coot/selections/index.html      HTML entry for /coot/selections/
-coot/commands/index.html        HTML entry for /coot/commands/
-
-src/pages/coot/
-  overview.tsx                  Mounts OverviewPage   (loaded by coot/index.html)
-  selections.tsx                Mounts SelectionsPage (loaded by coot/selections/index.html)
-  commands.tsx                  Mounts CommandsPage   (loaded by coot/commands/index.html)
+src/app/coot/
+  page.tsx                      Route for /coot/: metadata, JSON-LD, renders OverviewPage
+  selections/page.tsx           Route for /coot/selections/
+  commands/page.tsx             Route for /coot/commands/
   OverviewPage.tsx, SelectionsPage.tsx, CommandsPage.tsx
   README.md                     This file
+
+src/data/pages.ts               Each page's title, description, social cards and JSON-LD
 
 src/components/coot/
   CootTabs.tsx                  The "COOT / OVERVIEW SELECTIONS COMMANDS" switcher
@@ -75,8 +73,9 @@ scripts/sync-coot-commands.py   The sync script (`npm run sync:coot`)
 
 Also involved:
 
-- `vite.config.ts` lists each HTML page under `build.rollupOptions.input`. A page that is not listed there is not built.
-- `src/index.css` has an `@source` line for each HTML page, so Tailwind sees the classes used in it.
+- The site is built with Next.js (App Router) as a static export: `next.config.ts` sets `output: "export"`, `trailingSlash: true` and `distDir: "dist"`, so `npm run build` writes `dist/coot/commands/index.html` and so on, which GitHub Pages serves. Every `page.tsx` under `src/app` becomes a page; there is no list of pages to keep in step.
+- `src/app/layout.tsx` is the shared `<html lang="en-GB">` and `<head>`: the favicon, theme colour, author, Google Fonts and the Umami `<script>` tag.
+- `src/index.css` has `@source "./app";`, so Tailwind sees the classes used in the route files.
 - `src/index.css` also holds the terminal colours (`--color-term-*`), including the Tab option colours.
 - `.prettierignore` excludes `src/data/coot/commands.json` and `src/data/coot/versions/`, so Prettier never reformats generated output.
 
@@ -163,7 +162,7 @@ EOF
 
 A sync can break hand-written content without any build error. Check each of these:
 
-1. **Overview highlights.** `categoryNotes` in `src/data/coot/overview.ts` names three commands per category by their `name` (for example `"check_clashes"`). A name Coot no longer has is silently skipped (with a `console.warn`), so a card can lose an example without anyone noticing. Check them all:
+1. **Overview highlights.** `categoryNotes` in `src/data/coot/overview.ts` names three commands per category by their `name` (for example `"check_clashes"`). A name Coot no longer has is silently skipped (with a `console.warn` in the `npm run build` or `npm run dev` output, as the overview is rendered on the server), so a card can lose an example without anyone noticing. Check them all:
    ```bash
    python3 - <<'EOF'
    import json, re
@@ -177,7 +176,7 @@ A sync can break hand-written content without any build error. Check each of the
 2. **New or renamed categories.** `categoryNotes` is keyed by category `id`. A new category gets no blurb or highlights until an entry is added. A renamed category loses its entry.
 3. **Commands quoted in prose.** `guide.ts` (tables and examples) and `overview.ts` (`session`, `selectionExamples`) quote commands as text. Search for anything that was removed or reworded, for example:
    ```bash
-   grep -rn "show the ligand as" src/data/coot src/pages/coot src/components/coot
+   grep -rn "show the ligand as" src/data/coot src/app/coot src/components/coot
    ```
    Then confirm every quoted command still parses, using the check in [section 7.4](#74-checking-quoted-commands-without-running-them).
 4. **Tab completion.** If commands that take a selection were added or removed, update `commandShapes` in `completion.ts` (see [section 6](#6-keeping-tab-completion-in-step-with-coot)).
@@ -234,7 +233,7 @@ The selections guide is hand-written (`guide.ts`), not generated, so an old vers
 2. **Make sure `guide.ts` describes that release exactly.** If the development branch already has selection features that are not in the release, the saved copy must leave them out.
 3. **Save a copy of the guide for that release**, for example as `src/data/coot/guide-versions/1.4.ts` exporting the same `guide` shape. The simplest approach is copying `guide.ts` at release time. A more automatic approach is to have the sync script copy `guide.ts` to `guide-versions/<newest release>.ts` whenever a release has no saved guide yet.
 4. **Generalise the dropdown.** `VersionSelect.tsx` currently reads `releases` from `versions.ts`. Give it the list of versions as a prop, so the Selections page can pass only the releases that have a saved guide.
-5. **Load the chosen guide.** In `SelectionsPage.tsx`, follow `CommandsPage.tsx`: read `?version=` from the URL, load the saved guide with `import.meta.glob` (so each version is its own chunk), and pass it to `Guide` and `Contents`. `Guide.tsx` currently imports `guide` directly, so change it to take the sections as a prop.
+5. **Load the chosen guide.** In `SelectionsPage.tsx`, follow `CommandsPage.tsx`: read `?version=` from the URL, load the saved guide with a dynamic `import()` of `../../data/coot/guide-versions/${id}`, as `loadVersion()` in `versions.ts` does for releases (so each version is its own chunk), and pass it to `Guide` and `Contents`. `Guide.tsx` currently imports `guide` directly, so change it to take the sections as a prop.
 6. **Add a note for releases**, like `ReleaseNote` on the Commands page, linking back to the development version.
 7. **Replace `<UnreleasedVersion />`** in `SelectionsPage.tsx` with the dropdown.
 8. **The demo terminal** describes development behaviour. Either leave it as is (simplest), or hide it when a release is selected.
@@ -484,15 +483,14 @@ Short interface labels (placeholders, "Press Tab to complete") are exempt.
 
 For a new page at `/coot/<name>/`:
 
-1. **HTML entry:** copy `coot/commands/index.html` to `coot/<name>/index.html`. Update `<title>`, the canonical URL, the description and the Open Graph and Twitter tags, and point the script tag at `/src/pages/coot/<name>.tsx`. **Keep the Umami `<script>` tag** in `<head>`, or the page will not be tracked.
-2. **Vite:** add the HTML file to `build.rollupOptions.input` in `vite.config.ts`.
-3. **Pre-rendering:** add the page to `pages` in `src/prerender.tsx`, so its HTML is generated at build time. Avoid reading `window` or `document` while a module loads; use `currentPath()` from `src/location.ts` for the current path, and read anything else (such as the query string) in an effect.
+1. **Head:** add a `PageHead` for the page to `src/data/pages.ts`, copying `cootCommandsHead`. Update the path, title, description and the JSON-LD (including the breadcrumbs). The Umami `<script>` tag, fonts and favicon come from `src/app/layout.tsx`, so every page gets them.
+2. **Route:** copy `src/app/coot/commands/page.tsx` to `src/app/coot/<name>/page.tsx`, and point it at the new head and page component. It must stay a server component (no `"use client"`), because it exports `metadata`.
+3. **Page component:** create `src/app/coot/<Name>Page.tsx`. Use `PageHeader` (or the full-width switcher row used on the Selections page), `Navbar` and `Footer`. Anything with state, effects or event handlers needs `"use client";` at the top of its file. Avoid reading `window` or `document` while a module loads or during render; use `usePathname()` from `next/navigation` for the current path, and read anything else (such as the query string) in an effect.
 4. **Sitemap:** add the URL to `public/sitemap.xml`, so search engines find the page.
-5. **Tailwind:** add `@source "../coot/<name>/index.html";` to `src/index.css`.
-6. **Entry module:** copy `src/pages/coot/commands.tsx` to `src/pages/coot/<name>.tsx` and mount the new page component.
-7. **Page component:** create `src/pages/coot/<Name>Page.tsx`. Use `PageHeader` (or the full-width switcher row used on the Selections page), `Navbar` and `Footer`.
-8. **Switcher:** add the page to `tabs` in `CootTabs.tsx`.
-9. **Version:** add `VersionSelect` or `UnreleasedVersion` top right if the page describes a feature that changes between releases.
+5. **Switcher:** add the page to `tabs` in `CootTabs.tsx`.
+6. **Version:** add `VersionSelect` or `UnreleasedVersion` top right if the page describes a feature that changes between releases.
+
+Tailwind already scans everything under `src/app`, so no `@source` line is needed.
 
 ---
 
@@ -524,9 +522,9 @@ When adding a new interactive element, add an event in the same style and a row 
 From the site root:
 
 ```bash
-npx prettier --check src/pages/coot src/components/coot src/data/coot/*.ts src/analytics.ts
+npx prettier --check src/app src/components/coot src/data/coot/*.ts src/analytics.ts
 npm run lint
-npm run build        # runs tsc -b first, so type errors fail here
+npm run build        # next build type-checks, so type errors fail here
 ```
 
 Then look at the pages with `npm run dev`:
@@ -549,5 +547,7 @@ And, after a sync, the checks from [section 2.5](#25-fix-everything-that-depends
 - **Atom references use slashes:** `A/45/OG`. `A45/OG` is a syntax error in Coot.
 - **Three-letter words** are only read as residue names if they are standard or in a loaded model. So `chains containing HEM` errors on a model without haem. That is expected, not a bug.
 - **Section ids are permanent.** Renaming one breaks links and splits the analytics history.
-- **Pages are pre-rendered at build time** (`scripts/prerender.mjs`). Code that reads `window`, `document` or the URL while a module loads breaks the build or makes the server HTML differ from the browser's. Read the path with `currentPath()` and everything else in effects.
+- **Pages are pre-rendered at build time** (`next build` with `output: "export"`). Code that reads `window`, `document` or the URL while a module loads or renders breaks the build or makes the server HTML differ from the browser's (a hydration error). Read the path with `usePathname()` and everything else in effects. The query string does not exist at build time, which is why `CommandsPage` reads `?version=` in an effect and the built page shows the Development list.
+- **`src/pages` is reserved by Next.js** for its older Pages Router, so the page components live in `src/app/coot` beside their routes. Do not recreate a `src/pages` folder.
+- **Links are plain `<a>` elements**, not `next/link`, so every page is a full page load as before. `eslint.config.mjs` turns off the rule that suggests `next/link`.
 - **Old versions have different categories** (up to 21, with different names). `Contents.tsx` and `CommandReference.tsx` take the categories as props for this reason. Do not import `commandCategories` directly in new code that should follow the dropdown.
