@@ -58,7 +58,7 @@ export default function Terminal() {
   const historyIndex = useRef(0);
   // Tab presses since the last command, reported with it.
   const completions = useRef(0);
-  const typing = useRef<number>();
+  const typing = useRef<number | undefined>(undefined);
   const screen = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
