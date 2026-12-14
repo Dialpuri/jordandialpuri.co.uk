@@ -3,6 +3,7 @@ import {
   DownloadIcon,
   GitHubIcon,
   LinkedInIcon,
+  OrcidIcon,
   MailIcon,
   ScholarIcon,
 } from "./icons";
@@ -10,6 +11,7 @@ import {
 const socials = [
   { href: site.github, label: "GitHub", Icon: GitHubIcon },
   { href: site.scholar, label: "Google Scholar", Icon: ScholarIcon },
+  { href: site.orcid, label: "ORCID", Icon: OrcidIcon },
   { href: site.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
 ];
 
