@@ -72,7 +72,7 @@ export const replay: [command: string, output: string][] = [
   ],
   [
     "describe waters within 3.5 Å of the ligands",
-    "waters within 3.5 Å of the ligands: 8 atoms (8 residues) in model 0\n  8 waters",
+    "Waters within 3.5 Å of the ligands: 8 atoms (8 residues) in model 0\n  • 8 waters",
   ],
   [
     "create selection called pocket with residues within 4 Å of GOL",
@@ -85,7 +85,7 @@ export const replay: [command: string, output: string][] = [
   ],
   [
     "describe pocket",
-    "pocket: 194 atoms (19 residues) in model 0\n  protein: 11 residues - G/6-7, G/10-13, G/16, H/7, H/10-11, H/14\n  ligands: GOL /995\n  ions: ZN /901, ZN /911, ZN /921, ZN /931, ZN /941, ZN /951, ZN /961",
+    "pocket: 194 atoms (19 residues) in model 0\n  • protein: 11 residues - G/6-7, G/10-13, G/16, H/7, H/10-11, H/14\n  • ligands: GOL 995\n  • ions: ZN 901, ZN 911, ZN 921, ZN 931, ZN 941, ZN 951, ZN 961",
   ],
   [
     "select alternate conformations in chain B",
@@ -96,7 +96,7 @@ export const replay: [command: string, output: string][] = [
     "Selected 7 atoms (1 residue) in model 0",
   ],
   [
-    "select residues within 4 the ligand",
-    "Error: Couldn't select 'residues within 4 the ligand': expected 'of' after 'within 4'",
+    "select residues within 4 Å of the ligand",
+    "Selected 404 atoms (33 residues) in model 0",
   ],
 ];

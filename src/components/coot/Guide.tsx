@@ -86,14 +86,20 @@ function BlockView({ block }: { block: Block }) {
   if ("demo" in block) return <AndDemo />;
   if ("examples" in block)
     return (
-      <pre className="mt-6 overflow-x-auto rounded-r-lg border border-l-[3px] border-line border-l-accent bg-surface px-5 py-3.5 font-mono text-[13px] leading-7">
+      // Drawn like the session panel on /coot/, as typed into Coot.
+      <ol className="mt-6 space-y-1.5 overflow-x-auto rounded-xl bg-term px-4 py-4 font-mono text-[13px] leading-relaxed text-term-ink">
         {block.examples.map(([example, gloss]) => (
-          <div key={example} className="flex flex-wrap gap-x-6">
-            <span className="text-ink">{example}</span>
-            {gloss ? <span className="text-faint">{gloss}</span> : null}
-          </div>
+          <li key={example} className="flex flex-wrap gap-x-3">
+            <span className="text-white">
+              <span aria-hidden="true" className="text-halo">
+                &gt;{" "}
+              </span>
+              {example}
+            </span>
+            {gloss ? <span className="text-term-dim"># {gloss}</span> : null}
+          </li>
         ))}
-      </pre>
+      </ol>
     );
   if ("ladder" in block)
     return (

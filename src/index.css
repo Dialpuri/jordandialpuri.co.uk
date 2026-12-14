@@ -24,7 +24,10 @@
   --color-term-ink: #dfe6ee;
   --color-term-dim: #8796a8;
   --color-term-output: #b9c7d6;
-  --color-term-option: #f7b4e1;
+  /* Tab option colours, as _KIND_COLOURS in Coot's coot_command_interface.py. */
+  --color-term-value: #3584e4;
+  --color-term-selection: #26a269;
+  --color-term-name: #9141ac;
   --color-term-error: #ffb4a8;
 
   --font-display: "Barlow", ui-sans-serif, system-ui, sans-serif;

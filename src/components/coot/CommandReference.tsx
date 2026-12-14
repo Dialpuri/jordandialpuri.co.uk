@@ -1,9 +1,5 @@
 import { useState } from "react";
-import {
-  commandCategories,
-  commandCount,
-  type Command,
-} from "../../data/coot/commands";
+import { type Command, type CommandCategory } from "../../data/coot/commands";
 import { categoryNotes } from "../../data/coot/overview";
 import { useTrackedSearch } from "../../analytics";
 
@@ -14,10 +10,18 @@ function matchesQuery(command: Command, query: string) {
     .includes(query);
 }
 
-export default function CommandReference() {
+export default function CommandReference({
+  categories,
+}: {
+  categories: CommandCategory[];
+}) {
   const [query, setQuery] = useState("");
   const trimmed = query.trim().toLowerCase();
-  const shown = commandCategories.map((category) => ({
+  const commandCount = categories.reduce(
+    (count, category) => count + category.commands.length,
+    0,
+  );
+  const shown = categories.map((category) => ({
     ...category,
     commands: category.commands.filter(
       (command) => !trimmed || matchesQuery(command, trimmed),

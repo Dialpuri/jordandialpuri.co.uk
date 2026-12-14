@@ -63,8 +63,10 @@ const thingWords = [
   "polymer",
   "ligands",
   "the ligand",
+  "carbohydrates",
   "waters",
   "ions",
+  "metals",
   "hydrogens",
   "hetatm",
   "main chain",
@@ -100,8 +102,10 @@ const starters = [
   "nucleic acid",
   "ligands",
   "the ligand",
+  "carbohydrates",
   "waters",
   "ions",
+  "metals",
   "hydrogens",
   "main chain",
   "side chains",
@@ -192,22 +196,25 @@ const fillers = new Set(["the", "an", "that", "which", "is", "are"]);
 const numberPattern = /^-?\d+(\.\d+)?(å|a)?$/i;
 const residuePattern = /^([a-z0-9]\/)?[a-z]?-?\d+[a-z]?$/i;
 
-const colours = [
-  "black",
-  "blue",
-  "cyan",
-  "green",
-  "grey",
-  "magenta",
-  "orange",
-  "pink",
-  "purple",
-  "red",
-  "salmon",
-  "white",
-  "yellow",
-];
-const styles = ["sticks", "ball-and-stick", "ribbon", "surface"];
+/** Coot's named colours (COLOURS in coot_commands/types.py). */
+export const colourValues: Record<string, string> = {
+  black: "#000000",
+  white: "#ffffff",
+  red: "#ff0000",
+  green: "#00ff00",
+  blue: "#0000ff",
+  yellow: "#ffff00",
+  cyan: "#00ffff",
+  magenta: "#ff00ff",
+  orange: "#ff8000",
+  purple: "#800080",
+  grey: "#808080",
+  gray: "#808080",
+  pink: "#ff99cc",
+  sky: "#80b2ff",
+  salmon: "#ff9980",
+};
+const colours = Object.keys(colourValues);
 
 /** Selection names made in this visit, so Tab offers them as Coot would. */
 export const names: string[] = [];
@@ -322,8 +329,47 @@ function selectionCandidates(words: string[], partial: string) {
   ];
 }
 
+/**
+ * How Coot colours each option in a Tab listing: command words plain,
+ * selection words green, things in the loaded models blue, named
+ * selections purple and colours in their own colour.
+ */
+export type OptionKind = "word" | "value" | "selection" | "name" | "colour";
+
+export interface CompletionOption {
+  label: string;
+  kind: OptionKind;
+}
+
+/** Words that name something in the loaded models, as value_words() in Coot. */
+const valueWords = new Set(
+  [
+    ...loaded.chains,
+    ...loaded.ligandNames,
+    ...loaded.residueNames,
+    ...loaded.atomNames,
+    ...loaded.models,
+  ].map((word) => word.toLowerCase()),
+);
+
+function selectionKind(option: string): OptionKind {
+  const low = option.toLowerCase();
+  if (names.some((name) => name.toLowerCase() === low)) return "name";
+  return valueWords.has(low) ? "value" : "selection";
+}
+
 const nameSlot = Symbol("name");
-type Slot = string | typeof nameSlot | (() => string[]);
+interface ValueSlot {
+  kind: OptionKind;
+  values: () => string[];
+}
+type Slot = string | typeof nameSlot | ValueSlot;
+
+const savedNames: ValueSlot = { kind: "name", values: () => names };
+const savedNamesOrCurrent: ValueSlot = {
+  kind: "name",
+  values: () => names.concat(["the selection"]),
+};
 interface CommandShape {
   lead: Slot[];
   selection?: boolean;
@@ -339,15 +385,19 @@ const commandShapes: CommandShape[] = [
   {
     lead: ["add"],
     selection: true,
-    tail: ["to", () => names.concat(["the selection"])],
+    tail: ["to", savedNamesOrCurrent],
   },
   {
     lead: ["remove"],
     selection: true,
-    tail: ["from", () => names.concat(["the selection"])],
+    tail: ["from", savedNamesOrCurrent],
   },
-  { lead: ["show"], selection: true, tail: ["as", () => styles] },
-  { lead: ["colour"], selection: true, tail: [() => colours] },
+  { lead: ["show"], selection: true },
+  {
+    lead: ["colour"],
+    selection: true,
+    tail: [{ kind: "colour", values: () => colours }],
+  },
   { lead: ["go", "to"], selection: true },
   { lead: ["refine", "sphere", "around"], selection: true },
   { lead: ["refine"], selection: true },
@@ -360,31 +410,37 @@ const commandShapes: CommandShape[] = [
   { lead: ["delete"], selection: true },
   { lead: ["hide"], selection: true },
   { lead: ["describe"], selection: true },
-  { lead: ["grow", () => names, "by"] },
-  { lead: ["deselect", () => names] },
+  { lead: ["grow", savedNames, "by"] },
+  { lead: ["deselect", savedNames] },
   { lead: ["list", "selections"] },
   { lead: ["clear", "selections"] },
   { lead: ["help", "selections"] },
 ];
 
 const valuesOf = (slot: Slot): string[] =>
-  typeof slot === "function" ? slot() : slot === nameSlot ? [] : [slot];
+  typeof slot === "string" ? [slot] : slot === nameSlot ? [] : slot.values();
+const kindOf = (slot: Slot): OptionKind =>
+  typeof slot === "object" ? slot.kind : "word";
 const slotMatches = (slot: Slot, word: string) =>
   slot === nameSlot ||
   valuesOf(slot).some((value) => value.toLowerCase() === word.toLowerCase());
 const startsWith = (partial: string) => (value: string) =>
   value.toLowerCase().startsWith(partial.toLowerCase());
 
-function candidates(fixed: string[], partial: string) {
-  const found: string[] = [];
+function candidates(fixed: string[], partial: string): CompletionOption[] {
+  // As in Coot, command words win over the same word inside a selection.
+  const found = new Map<string, OptionKind>();
+  const inside = new Map<string, OptionKind>();
+  const offer = (slot: Slot) => {
+    for (const value of valuesOf(slot).filter(startsWith(partial)))
+      if (!found.has(value)) found.set(value, kindOf(slot));
+  };
   for (const cmd of commandShapes) {
     const n = Math.min(fixed.length, cmd.lead.length);
     if (!cmd.lead.slice(0, n).every((slot, i) => slotMatches(slot, fixed[i])))
       continue;
     if (fixed.length < cmd.lead.length) {
-      found.push(
-        ...valuesOf(cmd.lead[fixed.length]).filter(startsWith(partial)),
-      );
+      offer(cmd.lead[fixed.length]);
       continue;
     }
     if (!cmd.selection) continue;
@@ -402,18 +458,20 @@ function candidates(fixed: string[], partial: string) {
       const k = words.map((word) => word.toLowerCase()).lastIndexOf(tail[0]);
       if (k > 0 && afterAThing(words.slice(0, k))) {
         inTail = true;
-        if (words.length - k < tail.length)
-          found.push(
-            ...valuesOf(tail[words.length - k]).filter(startsWith(partial)),
-          );
+        if (words.length - k < tail.length) offer(tail[words.length - k]);
         if (!leadsToThing(words.slice(0, k + 1))) continue;
       }
     }
-    found.push(...selectionCandidates(words, partial));
+    for (const option of selectionCandidates(words, partial))
+      if (!inside.has(option)) inside.set(option, selectionKind(option));
     if (tail.length && !inTail && words.length && afterAThing(words))
-      found.push(...valuesOf(tail[0]).filter(startsWith(partial)));
+      offer(tail[0]);
   }
-  return [...new Set(found)].sort((a, b) => a.localeCompare(b));
+  for (const [option, kind] of inside)
+    if (!found.has(option)) found.set(option, kind);
+  return [...found]
+    .map(([label, kind]) => ({ label, kind }))
+    .sort((a, b) => a.label.localeCompare(b.label));
 }
 
 function commonPrefix(strings: string[]) {
@@ -424,7 +482,10 @@ function commonPrefix(strings: string[]) {
 }
 
 /** What Tab does to `text`: the new text, and the options to list if there is more than one. */
-export function complete(text: string): { text: string; options: string[] } {
+export function complete(text: string): {
+  text: string;
+  options: CompletionOption[];
+} {
   const trailing = /\s$/.test(text);
   const words = text.trim().split(/\s+/).filter(Boolean);
   const fixed = trailing || !words.length ? words : words.slice(0, -1);
@@ -432,8 +493,11 @@ export function complete(text: string): { text: string; options: string[] } {
   const options = candidates(fixed, partial);
   if (!options.length) return { text, options: [] };
   if (options.length === 1)
-    return { text: fixed.concat(options[0]).join(" ") + " ", options: [] };
-  const prefix = commonPrefix(options);
+    return {
+      text: fixed.concat(options[0].label).join(" ") + " ",
+      options: [],
+    };
+  const prefix = commonPrefix(options.map((option) => option.label));
   const word = prefix.length >= partial.length ? prefix : partial;
   return {
     text: fixed.concat(word ? [word] : []).join(" ") + (word ? "" : " "),

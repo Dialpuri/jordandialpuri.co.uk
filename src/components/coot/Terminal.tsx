@@ -1,15 +1,46 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { track } from "../../analytics";
 import { loadedFile, replay } from "../../data/coot/terminal";
-import { complete, names } from "./completion";
+import {
+  colourValues,
+  complete,
+  names,
+  type CompletionOption,
+  type OptionKind,
+} from "./completion";
 
 interface Line {
   kind: "cmd" | "out" | "err" | "options";
   text: string;
-  options?: string[];
+  options?: CompletionOption[];
 }
 
 const outputs = new Map(replay);
+
+const kindClasses: Record<Exclude<OptionKind, "colour">, string> = {
+  word: "text-term-ink",
+  value: "text-term-value",
+  selection: "text-term-selection",
+  name: "text-term-name",
+};
+
+/** Colours a Tab option as Coot does (_coloured in coot_command_interface.py). */
+function OptionLabel({ option }: { option: CompletionOption }) {
+  if (option.kind !== "colour")
+    return <span className={kindClasses[option.kind]}>{option.label}</span>;
+  const hex = colourValues[option.label.toLowerCase()] ?? "";
+  const [r, g, b] = [1, 3, 5].map(
+    (start) => parseInt(hex.slice(start, start + 2), 16) / 255,
+  );
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  // Coot leaves colours too dark or too light to read in plain text.
+  const plain = !hex || luminance < 0.12 || luminance > 0.85;
+  return plain ? (
+    <span className="text-term-ink">{option.label}</span>
+  ) : (
+    <span style={{ color: hex }}>{option.label}</span>
+  );
+}
 
 const reduceMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -18,7 +49,7 @@ export default function Terminal() {
   const [lines, setLines] = useState<Line[]>([
     {
       kind: "out",
-      text: "Coot command terminal. Type a command, or press Tab after 'select ' to see what can follow.",
+      text: "Coot command terminal. Type a command, or type select and press Tab to see what can follow.",
     },
   ]);
   const [value, setValue] = useState("");
@@ -61,7 +92,7 @@ export default function Terminal() {
         ? { kind: out.startsWith("Error") ? "err" : "out", text: out }
         : {
             kind: "out",
-            text: "This page completes commands but does not run them. Paste the command into Coot's Command terminal to see what it selects.",
+            text: "This page completes commands but does not run them. Pasting the command into Coot's Command terminal shows what it selects.",
           },
     );
   }
@@ -121,13 +152,12 @@ export default function Terminal() {
         >
           {lines.map((line, i) =>
             line.kind === "options" ? (
-              <div key={i} className="mb-1.5 text-term-dim">
+              // Options sit three characters apart, so a gap is clearly
+              // wider than the space inside "main chain" or "on screen".
+              <div key={i} className="mb-2.5 flex flex-wrap gap-x-[3ch]">
                 {line.options!.map((option) => (
-                  <span
-                    key={option}
-                    className="mr-3 inline-block text-term-option"
-                  >
-                    {option}
+                  <span key={option.label} className="whitespace-nowrap">
+                    <OptionLabel option={option} />
                   </span>
                 ))}
               </div>
@@ -174,14 +204,15 @@ export default function Terminal() {
           <kbd className="rounded border border-white/20 px-1 text-term-ink">
             Tab
           </kbd>{" "}
-          to complete, as in Coot. Commands captured from a real session replay
-          their actual output.
+          to complete, as in Coot. Commands from a Coot session replay their
+          real output.
         </p>
       </div>
 
       <p className="mt-5 text-sm text-muted">
         The commands below were run in Coot on PDB entry 1g7a, an insulin
-        hexamer with bound zinc ions and glycerol. Select one to replay it:
+        hexamer with bound zinc ions and glycerol. Selecting one replays its
+        output.
       </p>
       <ul className="mt-3 flex flex-wrap gap-2">
         {replay.map(([command]) => (

@@ -1,7 +1,6 @@
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import CootTabs from "../../components/coot/CootTabs";
-// import Rich from "../../components/coot/Rich";
 import { ArrowUpRightIcon } from "../../components/icons";
 import {
   commandCategories,
@@ -10,7 +9,6 @@ import {
 } from "../../data/coot/commands";
 import {
   categoryNotes,
-  // principles,
   selectionExamples,
   session,
 } from "../../data/coot/overview";
@@ -61,13 +59,14 @@ export default function OverviewPage() {
                 id="coot-heading"
                 className="mt-6 max-w-[16ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-5xl"
               >
-                Model building in Coot, without touching your mouse.
+                Model building in Coot, without touching the mouse.
               </h1>
               <p className="mt-6 text-lg leading-relaxed text-muted">
                 As part of my work on Coot, I have been developing a command
-                terminal for common model building tools. Rather than hunting
-                through the menus or remembering an API call, you can type what
-                you mean: <code className="code-inline">refine chain A</code>,{" "}
+                terminal for common model building tools. Rather than searching
+                through menus or recalling an API call, a task is simply
+                described in a short phrase:{" "}
+                <code className="code-inline">refine chain A</code>,{" "}
                 <code className="code-inline">fetch 4hhb</code> or{" "}
                 <code className="code-inline">colour map 1 blue</code>.
               </p>
@@ -100,46 +99,16 @@ export default function OverviewPage() {
           </div>
         </section>
 
-        {/*<section*/}
-        {/*  aria-labelledby="principles-heading"*/}
-        {/*  className="border-b border-line py-16 sm:py-20"*/}
-        {/*>*/}
-        {/*  <div className="shell">*/}
-        {/*    <h2 id="principles-heading" className="section-title">*/}
-        {/*      How the terminal is designed*/}
-        {/*    </h2>*/}
-        {/*    <p className="section-lede max-w-[68ch]">*/}
-        {/*      The guiding idea is that you should be able to type roughly what*/}
-        {/*      you mean, and that Coot should fill in the rest.*/}
-        {/*    </p>*/}
-        {/*    <div className="mt-10 grid gap-6 sm:grid-cols-2">*/}
-        {/*      {principles.map((principle) => (*/}
-        {/*        <div*/}
-        {/*          key={principle.title}*/}
-        {/*          className="rounded-xl border border-line bg-surface p-6"*/}
-        {/*        >*/}
-        {/*          <h3 className="font-display text-lg font-extrabold tracking-tight text-ink">*/}
-        {/*            {principle.title}*/}
-        {/*          </h3>*/}
-        {/*          <p className="mt-2 leading-relaxed text-muted">*/}
-        {/*            <Rich text={principle.text} />*/}
-        {/*          </p>*/}
-        {/*        </div>*/}
-        {/*      ))}*/}
-        {/*    </div>*/}
-        {/*  </div>*/}
-        {/*</section>*/}
-
         <section
           aria-labelledby="categories-heading"
           className="border-b border-line py-16 sm:py-20"
         >
           <div className="shell">
             <h2 id="categories-heading" className="section-title">
-              What you can do with Coot commands
+              What Coot commands can do
             </h2>
             <p className="section-lede max-w-[68ch]">
-              A few from each group are shown below, see the{" "}
+              A few from each group are shown below, and the{" "}
               <a
                 href="/coot/commands/"
                 data-umami-event="coot-link"
@@ -149,7 +118,7 @@ export default function OverviewPage() {
               >
                 command reference
               </a>{" "}
-              for the full list.
+              gives the full list.
             </p>
             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {commandCategories.map((category) => (

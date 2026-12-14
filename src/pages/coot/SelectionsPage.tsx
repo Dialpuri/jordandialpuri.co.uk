@@ -4,6 +4,7 @@ import CootTabs from "../../components/coot/CootTabs";
 import Contents from "../../components/coot/Contents";
 import Guide from "../../components/coot/Guide";
 import Terminal from "../../components/coot/Terminal";
+import UnreleasedVersion from "../../components/coot/UnreleasedVersion";
 import { guide } from "../../data/coot/guide";
 
 const halo = "rounded-md bg-halo-soft px-1 text-ink ring-1 ring-halo/45";
@@ -17,36 +18,41 @@ export default function SelectionsPage() {
           aria-labelledby="selections-heading"
           className="border-b border-line pb-16 pt-8 sm:pb-20 sm:pt-10"
         >
-          <div className="shell grid items-start gap-12 lg:grid-cols-[5fr_6fr] lg:gap-14">
-            <div>
+          <div className="shell">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
               <CootTabs />
-              <h1
-                id="selections-heading"
-                className="mt-6 max-w-[16ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-5xl"
-              >
-                Selecting atoms in Coot with plain English.
-              </h1>
-              <p className="mt-6 text-lg leading-relaxed text-muted">
-                As part of my work on Coot, I have been developing a command
-                terminal that understands selections written as you would
-                describe them to a colleague. Typing{" "}
-                <span className={halo}>residues near the ligand</span> or{" "}
-                <span className={halo}>Ramachandran outliers in chain B</span>{" "}
-                highlights those atoms, which can then be refined, coloured,
-                saved or deleted.
-              </p>
-              <p className="mt-4 text-lg leading-relaxed text-muted">
-                The same language is used by every command that acts on atoms,
-                by the Assistant, and by selections made with the mouse. This
-                page describes how it works.
-              </p>
-              <p className="mt-6 text-sm leading-relaxed text-faint">
-                The Command terminal is opened from Coot's bottom panel, where{" "}
-                <code className="code-inline">help selections</code> gives a
-                short summary of this page.
-              </p>
+              <UnreleasedVersion />
             </div>
-            <Terminal />
+            <div className="mt-6 grid items-start gap-12 lg:grid-cols-[5fr_6fr] lg:gap-14">
+              <div>
+                <h1
+                  id="selections-heading"
+                  className="max-w-[16ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-5xl"
+                >
+                  Define custom selections in Coot and action them.
+                </h1>
+                <p className="mt-6 text-lg leading-relaxed text-muted">
+                  Coot's command terminal understands selections written in a
+                  natural language syntax.
+                </p>
+                <p className="mt-6 text-lg leading-relaxed text-muted">
+                  Typing{" "}
+                  <span className={halo}>residues near the ligand</span> {" "}
+                  highlights those atoms, which are then ready to be refined,
+                  saved or deleted.
+                </p>
+                <p className="mt-4 text-lg leading-relaxed text-muted">
+                  The same language works in every command that acts on atoms,
+                  creating a very powerful interface to Coot's numerous tools.
+                </p>
+                <p className="mt-6 text-sm leading-relaxed text-faint">
+                  The Command terminal is in Coot's bottom panel, and{" "}
+                  <code className="code-inline">help selections</code> gives a
+                  short summary of this page.
+                </p>
+              </div>
+              <Terminal />
+            </div>
           </div>
         </section>
 

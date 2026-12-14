@@ -1,5 +1,5 @@
 /**
- * The selections guide on /coot/, one entry per section.
+ * The selections guide on /coot/selections/, one entry per section.
  *
  * Text uses a small inline markup, read by components/coot/Rich.tsx:
  *   `code`      a word or phrase typed into Coot
@@ -32,10 +32,10 @@ export const guide: GuideSection[] = [
     id: "naming",
     title: "Naming atoms",
     blocks: [
-      "A selection is built from the words below. They are case-insensitive, and the words in each row are interchangeable, so that you can write whichever reads most naturally.",
+      "Selections are built from the words below. They are case-insensitive and the words in each row are interchangeable, so the same selection can be written in whichever way reads best.",
       {
         table: ["To select", "Write"],
-        filter: "Find a word, like zinc or termini",
+        filter: "Find a word, like zinc or sugars",
         rows: [
           ["Everything or nothing", "`everything`; `nothing`"],
           ["A chain", "`chain A`, `chains A and B`, `chain A, B`"],
@@ -52,9 +52,20 @@ export const guide: GuideSection[] = [
           ["Protein", "`protein`"],
           ["Nucleic acid", "`nucleic acid`"],
           ["Protein or nucleic acid", "`polymer`"],
-          ["Ligands", "`ligands`, `the ligand`"],
+          [
+            "Ligands (anything that is not polymer, water, an ion or a carbohydrate)",
+            "`ligands`, `the ligand`",
+          ],
+          [
+            "Carbohydrates (common sugars such as NAG, MAN, BMA, FUC, GLC, GAL and SIA)",
+            "`carbohydrates`, `sugars`, `glycans`",
+          ],
           ["Waters", "`waters`"],
-          ["Ions (single-atom residues that are not water)", "`ions`"],
+          ["Ions (single atoms that are not water)", "`ions`"],
+          [
+            "Metals (metal atoms outside protein and water, including those in clusters such as FES and SF4)",
+            "`metals`",
+          ],
           ["HETATM records", "`hetatm`"],
           ["Hydrogens", "`hydrogens`"],
           [
@@ -74,7 +85,7 @@ export const guide: GuideSection[] = [
             "`N-terminus`, `N-termini`, `C-terminus`, `C-termini`",
           ],
           [
-            "Alternate conformations (whole residues with any alt conf atom)",
+            "Alternate conformations (whole residues with any alt conf atoms)",
             "`alternate conformations`",
           ],
           ["The residue at the centre of the screen", "`this residue`"],
@@ -85,7 +96,7 @@ export const guide: GuideSection[] = [
         ],
       },
       {
-        note: "Elements can be written by name: carbon, nitrogen, oxygen, sulfur (sulphur), phosphorus, selenium, zinc, iron, magnesium, calcium, sodium, potassium, chlorine (chloride), manganese, copper, nickel, cobalt, iodine, bromine, fluorine, cadmium and mercury. Amino acids can be singular or plural: `serine`, `serines`.",
+        note: "These elements can be written by name: carbon, nitrogen, oxygen, sulfur (sulphur), phosphorus, selenium, zinc, iron, magnesium, calcium, sodium, potassium, chlorine (chloride), manganese, copper, nickel, cobalt, iodine, bromine, fluorine, cadmium and mercury. Amino acids work in the singular or plural, for example `serine` or `serines`.",
       },
     ],
   },
@@ -93,14 +104,14 @@ export const guide: GuideSection[] = [
     id: "residues",
     title: "Residues and CIDs",
     blocks: [
-      "A residue can be written as it would be in a paper. When more precision is needed, any mmdb CID is also accepted.",
+      "Residues are written as they would be in a paper. For finer control, any mmdb CID is also supported.",
       {
         table: ["Written", "Means"],
         rows: [
           ["`A45`, `A/45`", "Residue 45 of chain A"],
           [
             "`A 45`, `A 45 to 50`",
-            "The same, but only when it is the whole selection and the chain is a letter",
+            "The same, but only on its own and when the chain is a letter",
           ],
           ["`A/45/CB`", "Atom CB of A45"],
           ["`A40 to A50`, `A40 to 50`, `A/40-50`", "A range in one chain"],
@@ -114,15 +125,15 @@ export const guide: GuideSection[] = [
           ],
         ],
       },
-      "Without a model number, a selection applies to every loaded model.",
+      "Without a model number, a selection covers every loaded model.",
     ],
   },
   {
     id: "combining",
     title: "Combining",
     blocks: [
-      "I wanted `and` to mean what it does in an ordinary sentence. Between two things of the same kind, such as two chains or two residues, it lists them, so both are selected. Between things of different kinds it narrows the selection, so `chain A and side chains` is the side chains of chain A. Leaving the word out entirely has the same effect as `and`.",
-      "Selecting a phrase below shows which residues of this small two-chain model it would select.",
+      "`and` works as it does in normal English. Between two things of the same kind, such as two chains or two residues, it selects both. Between different kinds it narrows the selection, so `chain A and side chains` gives the side chains of chain A. Leaving the word out has the same effect as `and`.",
+      "Selecting a phrase below shows which residues it picks out in a small two-chain model.",
       { demo: "and" },
       {
         table: ["Word", "Effect"],
@@ -148,14 +159,14 @@ export const guide: GuideSection[] = [
           ["brackets", "Group: `chain A and (helices or ligands)`"],
         ],
       },
-      'Two things are of the "same kind" if they are both chains, residue references, residue types, elements, atom names or models. The words `the`, `an`, `that`, `which`, `is` and `are` are ignored, so `residues that are near the ligand` is also understood.',
+      "Two things are the same kind if both are chains, residues, residue types, elements, atom names or models. Filler words (`the`, `an`, `that`, `which`, `is` and `are`) are ignored, so `residues that are near the ligand` also works.",
     ],
   },
   {
     id: "order",
-    title: "What binds first",
+    title: "Which words apply first",
     blocks: [
-      "When a phrase contains several of these words, Coot reads them in the following order, strongest first:",
+      "When a phrase contains several of these words, they are applied in this order, strongest first:",
       {
         ladder: [
           [
@@ -168,7 +179,7 @@ export const guide: GuideSection[] = [
           ["`or`, commas", "add whole phrases together"],
         ],
       },
-      "For example, `not protein near the ligand` is everything except the protein near the ligand. Brackets can be used to override this order.",
+      "For example, `not protein near the ligand` selects everything except the protein near the ligand. Brackets can be used to override this order.",
     ],
   },
   {
@@ -190,35 +201,35 @@ export const guide: GuideSection[] = [
           ["`X in Y`, `X of Y`, `X from Y`", "X narrowed to Y"],
         ],
       },
-      "Starting a phrase with `residues` or `chains` selects whole residues or whole chains, rather than individual atoms:",
+      "Starting a phrase with `residues` or `chains` selects whole residues or chains rather than individual atoms:",
       {
         examples: [
           [
-            "residues near the ligand",
+            "select residues near the ligand",
             "whole residues with an atom within 5 Å of the ligand",
           ],
-          ["atoms within 3 Å of A45/OG", "just the atoms"],
-          ["waters within 3.5 Å of the ligands"],
-          ["chains containing HEM", "every chain with a haem in it"],
+          ["select atoms within 3 Å of A/45/OG", "just the atoms"],
+          ["select waters within 3.5 Å of the ligands"],
+          ["select chains containing HEM", "every chain with a haem in it"],
           [
-            "residues containing sulfur",
+            "select residues containing sulfur",
             "Cys and Met, and anything else with S",
           ],
           [
-            "residues with B-factor above 60",
+            "select residues with B-factor above 60",
             "whole residues with at least one such atom",
           ],
-          ["side chains of residues 40 to 50"],
+          ["select side chains of residues 40 to 50"],
         ],
       },
-      "`in` and `from` apply to the start of the phrase, whereas `of` applies to the nearest thing. This means that `residues near A50 in model 0` is read as (residues near A50) in model 0, and `residues near the side chains of A45` as the residues near the side chains of A45. Brackets give the other reading: `residues near (A50 in model 0)`. At the end of a list, `in` applies to the whole list, so `A45 and A50 in model 1` selects both residues of model 1.",
+      "`in` and `from` apply to the whole phrase before them, while `of` only applies to the thing directly before it. This means `residues near A50 in model 0` is read as (residues near A50) in model 0, and `residues near the side chains of A45` as residues near (the side chains of A45). Brackets give the other reading: `residues near (A50 in model 0)`. At the end of a list, `in` applies to the whole list, so `A45 and A50 in model 1` selects both residues in model 1.",
     ],
   },
   {
     id: "comparisons",
     title: "B-factor and occupancy",
     blocks: [
-      "Atoms can be selected by B-factor or occupancy by writing `B-factor` or `occupancy` followed by a comparison.",
+      "Atoms can be selected by B-factor or occupancy using `B-factor` or `occupancy` followed by a comparison.",
       {
         table: ["Written", "Means"],
         rows: [
@@ -235,22 +246,25 @@ export const guide: GuideSection[] = [
     id: "validation",
     title: "Validation",
     blocks: [
-      "These phrases select whole residues using Coot's own validation tools, and can be combined with anything else on this page, for example `refine Ramachandran outliers near the ligand`.",
+      "These phrases use Coot's validation tools to select whole residues. They can be combined with anything else on this page, which makes it simple to target problem areas, for example `refine Ramachandran outliers near the ligand`.",
       {
         table: ["Phrase", "Selects residues"],
         rows: [
           [
             "`Ramachandran outliers`",
-            "with a Ramachandran probability below 0.02",
+            "in an improbable region of the Ramachandran plot (below 2%)",
           ],
           [
             "`rotamer outliers`",
-            "below the outlier band for their type: 20% (Val, Thr, Ser, Cys, Pro), 10% (Phe, Tyr, Asp, Asn, His, Trp), 5% (Glu, Gln, Met, Ile, Leu and others), 2.5% (Lys, Arg)",
+            "below the outlier band for their type: 20% (Val, Thr, Ser, Cys, Pro), 10% (Phe, Tyr, Asp, Asn, His, Trp), 2.5% (Lys, Arg) and 5% for the rest",
           ],
-          ["`clashes`", "in a non-H-bond atom overlap larger than 1 Å³"],
+          [
+            "`clashes`",
+            "in an atom overlap larger than 1 Å³, not counting H-bonds",
+          ],
           [
             "`poorly fitting residues`",
-            "whose mean density at their atoms is below 1.5 × the map rmsd (needs a refinement map)",
+            "whose mean density at their atoms is below 1.5 × the map rmsd (this needs a refinement map)",
           ],
           [
             "`residues with missing atoms`",
@@ -258,13 +272,14 @@ export const guide: GuideSection[] = [
           ],
         ],
       },
+      "The matching `check` commands, such as `check rotamers in chain A` or `check clashes near the ligand`, use the same criteria but list the residues instead of selecting them.",
     ],
   },
   {
     id: "keeping",
     title: "Keeping a selection",
     blocks: [
-      "`select …` replaces the **current selection** and draws a pink halo around its atoms. `create selection called pocket with …` stores the atoms under a name and also makes them the current selection. The name can then be used anywhere a selection is accepted, including inside other descriptions such as `pocket and side chains`.",
+      "`select …` replaces the **current selection** and draws a pink halo around it. `create selection called pocket with …` saves the atoms under a name and makes them the current selection. The name can then be used anywhere a selection is accepted, including inside other selections such as `pocket and side chains`. The halo colour can be changed with `set the halo colour to yellow`.",
       {
         examples: [
           ["create selection called pocket with residues within 4 Å of GOL"],
@@ -274,8 +289,8 @@ export const guide: GuideSection[] = [
           ["describe pocket"],
         ],
       },
-      "A selection is fixed at the moment it is made, so `residues near the ligand` will not follow the ligand if it moves. Deleted atoms are removed from every selection, closing a model removes its atoms, and a selection with no atoms left is forgotten.",
-      "A name cannot be a keyword or the name of an element or amino acid, and it cannot look like a residue (`A45`, `s1`).",
+      "A selection is fixed when it is made, so `residues near the ligand` does not follow the ligand if it moves. Deleted atoms are removed from every selection, closing a model removes its atoms, and an empty selection is discarded.",
+      "A name cannot be a keyword, an element or an amino acid, and it cannot look like a residue (`A45`, `s1`).",
     ],
   },
   {
@@ -285,34 +300,31 @@ export const guide: GuideSection[] = [
       {
         table: ["Action", "Effect"],
         rows: [
-          [
-            "[[Ctrl]]-click",
-            "Adds or removes the residue under the pointer in the current selection",
-          ],
+          ["[[Ctrl]]-click", "Adds or removes the residue under the pointer"],
           [
             "[[Ctrl]]-[[Shift]]-drag",
             "Draws a box and adds everything inside it",
           ],
           [
             "[[Esc]]",
-            "Clears the highlighted selection; named selections are kept",
+            "Clears the highlighted selection, but keeps named selections",
           ],
         ],
       },
-      "`set selection mode atoms`, `residues` or `chains` changes what a click selects, and `name this selection pocket` stores the result under a name.",
+      "`set selection mode atoms`, `residues` or `chains` controls what a click selects, and `name this selection pocket` saves the result under a name.",
     ],
   },
   {
     id: "completion",
     title: "Tab completion",
     blocks: [
-      "Wherever a command takes a selection, [[Tab]] completes it one phrase at a time using what is currently loaded: your chains, your ligands and your named selections. The terminal at the top of this page behaves in the same way.",
+      "Wherever a command takes a selection, [[Tab]] completes it one phrase at a time using what is loaded: the chains, ligands and named selections in the current session. The terminal at the top of this page works in the same way.",
       {
         table: ["Typed", "[[Tab]] offers"],
         rows: [
           [
             "`select `",
-            "Common starting words, the ligands in the loaded models, and your named selections",
+            "Common starting words, the ligands in the loaded models, and any named selections",
           ],
           ["`select rama`", "`Ramachandran outliers`"],
           ["`select chain `", "The chain IDs in the loaded models"],
@@ -329,27 +341,23 @@ export const guide: GuideSection[] = [
             "`select residues named `",
             "The residue names in the loaded models",
           ],
-          ["`add waters to `", "Your named selections and `the selection`"],
+          ["`add waters to `", "The named selections and `the selection`"],
           [
-            "`show the ligand as `",
-            "`sticks`, `ball-and-stick`, `ribbon`, `surface`",
-          ],
-          [
-            "`go to blob `, `go to clash `",
-            "The blobs or clashes found by the last `find blobs` or `check clashes`, with their size and position",
+            "`go to blob `, `go to peak `, `go to clash `",
+            "The blobs, peaks or clashes found by the last `find blobs`, `find difference map peaks` or `check clashes`, with their size and position",
           ],
         ],
       },
-      "Amino acid and element names, such as `histidines` and `zinc`, are offered once their first letter has been typed.",
-      "In Coot the options are coloured by type: command words in the normal text colour, selection words in green, things in your models (chain IDs, residue names, model and map numbers) in blue, named selections in purple, and colour names in their own colour.",
-      "A command that stops just before a value explains what it needs. `refine chain` points out that `chain` on its own would be everything, and `go to blob` asks for a blob number, or suggests running `find blobs` first.",
+      "Amino acid and element names, such as `histidines` and `zinc`, are offered once their first letter has been typed. After a search, `next one` and `previous one` step through the most recent list.",
+      "Options are coloured by type, which makes it easy to see what each word does: command words in the normal text colour, selection words in green, things in the loaded models (chain IDs, residue and atom names, model numbers) in blue, named selections in purple, and colours in their own colour. Colours that are too dark or too light to read are left plain. The terminal on this page uses the same scheme.",
+      "If a command is missing a value, it explains what is needed. `refine chain` points out that `chain` on its own would mean everything, and `go to blob` asks for a blob number or suggests running `find blobs` first.",
     ],
   },
   {
     id: "selection-commands",
     title: "Commands that take selections",
     blocks: [
-      "Each of the commands below accepts either a named selection or a description.",
+      "All of these commands accept either a named selection or a description.",
       {
         table: ["To", "Type"],
         rows: [
@@ -367,9 +375,13 @@ export const guide: GuideSection[] = [
           ["Invert", "`invert the selection`"],
           [
             "Describe",
-            "`what is selected?`, `describe pocket`, `describe waters near the ligand`",
+            "`describe the selection`, `describe pocket`, `describe waters near the ligand`",
           ],
           ["List", "`list selections`"],
+          [
+            "Check (with nothing named, the whole active model)",
+            "`check rotamers in chain A`, `check clashes near the ligand`, `check everything in model 1`",
+          ],
           [
             "Forget",
             "`deselect pocket`, `deselect` (the current selection), `clear selections`",
@@ -379,10 +391,6 @@ export const guide: GuideSection[] = [
             "`go to the selection`, `go to pocket`, `go to residues near A50`",
           ],
           ["Colour", "`colour pocket red`"],
-          [
-            "Draw",
-            "`show the ligand as sticks`, `show chain A as ribbon`, `show pocket as a surface`",
-          ],
           ["Hide and show atoms", "`hide waters`, `show waters`"],
           [
             "Refine or regularise",
@@ -405,7 +413,7 @@ export const guide: GuideSection[] = [
     id: "residue-commands",
     title: "Residue commands",
     blocks: [
-      "Every command that acts on residues also takes a selection. If no selection is given, it acts on the active residue, which is the one at the centre of the screen.",
+      "Every command that acts on residues also accepts a selection. If none is given, it acts on the residue at the centre of the screen.",
       {
         table: ["To", "Type"],
         rows: [
@@ -448,15 +456,15 @@ export const guide: GuideSection[] = [
           ["Delete", "`delete A93`, `delete residue A93`"],
         ],
       },
-      "A single residue or an unbroken stretch (`A40 to A50`, `chain A`) is refined as a zone. Anything else (`A40 and A50`, `residues near the ligand`) is refined together as one set. Fitting tools such as autofit, pepflip and fix rotamer are run on each residue in turn.",
-      "To prevent accidents, a command that would change more than 50 residues stops and asks first. Adding `confirm` to the end (`regularise chain A confirm`) allows it to go ahead. For the same reason, `residues`, `atoms` or `chains` on their own are treated as an error rather than as everything; `everything` should be written if that is what is meant.",
+      "A single residue or an unbroken stretch (`A40 to A50`, `chain A`) is refined as a zone. Anything else (`A40 and A50`, `residues near the ligand`) is refined together as one set. Fitting tools such as autofit, pepflip and fix rotamer are applied to each residue in turn.",
+      "To prevent accidents, a command that would change more than 50 residues stops and asks first. Adding `confirm` to the end (`regularise chain A confirm`) lets it go ahead. For the same reason, `residues`, `atoms` or `chains` on their own are treated as an error rather than everything, so `everything` has to be written explicitly.",
     ],
   },
   {
     id: "pymol",
     title: "Coming from PyMOL",
     blocks: [
-      "I have deliberately given each thing a single English name, so that a phrase can only mean one thing. PyMOL's shorthand is built in but currently switched off; the table below gives the equivalent for each.",
+      "Each concept has a single English name, so a phrase can only be read one way. PyMOL's shorthand is built in but currently switched off. The table below gives the Coot equivalent of each, which makes moving across from PyMOL straightforward.",
       {
         table: ["PyMOL", "Coot"],
         rows: [
@@ -493,19 +501,23 @@ export const guide: GuideSection[] = [
         watch: [
           [
             "Short words after `chain` are read as chain IDs",
-            "`chain A and B` is two chains, and so `chain A and b > 50` reads `b` as chain B. Write `B-factor` in full.",
+            "`chain A and B` means two chains, so in `chain A and b > 50` the `b` is read as chain B. `B-factor` should always be written in full.",
           ],
           [
             "A missing word narrows rather than failing",
-            "Two things side by side are read with an implied `and`, so `ligands ions` selects nothing where `ligands or ions` was intended. A word that Coot does not recognise is reported as an error that names it.",
+            "Two things side by side are joined by an implied `and`, so `ligands ions` selects nothing when `ligands or ions` was intended. Any unrecognised word is reported as an error that names it.",
           ],
           [
             "`near` and `within` differ",
-            "`near` excludes the thing you are near, whereas `within … of` includes it.",
+            "`near` does not include the thing itself, while `within … of` does.",
+          ],
+          [
+            "Sugars are not ligands",
+            "`ligands` and `the ligand` do not include carbohydrates, so the NAGs on a glycoprotein are selected with `carbohydrates`. `ligands or carbohydrates` selects both.",
           ],
           [
             "Three-letter words",
-            "A bare three-letter word is a residue name only when it is a standard residue or appears in a loaded model. Otherwise it must be a selection name.",
+            "A three-letter word on its own is only read as a residue name if it is a standard residue or appears in a loaded model. Otherwise it is treated as a selection name.",
           ],
         ],
       },
@@ -563,12 +575,12 @@ export const demoPhrases: {
     phrase: "chain A and chain B",
     selects: () => true,
     reading:
-      "Two chains are the same kind of thing, so **and lists them**: both are selected.",
+      "Two chains are of the same kind, so **and lists them** and both are selected.",
   },
   {
     phrase: "A45 and A50",
     selects: (r) => r.chain === "A" && (r.resno === 45 || r.resno === 50),
-    reading: "Two residues are the same kind of thing, so both are selected.",
+    reading: "Two residues are of the same kind, so both are selected.",
   },
   {
     phrase: "chain B histidines",
@@ -591,7 +603,7 @@ export const demoPhrases: {
     phrase: "residues 44 to 46 or chain B",
     selects: (r) => (r.resno >= 44 && r.resno <= 46) || r.chain === "B",
     reading:
-      "Residue numbers without a chain match in every chain; **or** adds chain B.",
+      "Residue numbers without a chain match in every chain, and **or** adds chain B.",
   },
   {
     phrase: "not chain A",

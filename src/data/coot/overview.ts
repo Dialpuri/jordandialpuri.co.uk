@@ -1,17 +1,11 @@
 /**
- * The /coot/ overview page. Text uses the same inline markup as guide.ts.
+ * The /coot/ overview page.
  *
- * `categories` adds a sentence and a few highlighted commands to each
+ * `categoryNotes` adds a sentence and a few highlighted commands to each
  * category in commands.json. Highlights are command names (the `name`
  * field there); a name Coot no longer has is skipped, with a warning in
  * the browser console.
  */
-
-export interface Principle {
-  title: string;
-  /** Uses the inline markup read by components/coot/Rich.tsx. */
-  text: string;
-}
 
 export interface CategoryNote {
   blurb: string;
@@ -31,29 +25,10 @@ export const session: [command: string, note: string][] = [
   ["save the selection as site.pdb", ""],
 ];
 
-export const principles: Principle[] = [
-  {
-    title: "Type roughly what you mean",
-    text: "Each command is a pattern rather than a fixed string, so the obvious synonyms and phrasings reach the same place: `show` and `display`, `centre on` and `go to`, and both spellings of `colour`. Dictated input is normalised first, so “model zero” spoken into the terminal works exactly like `model 0` typed.",
-  },
-  {
-    title: "Sensible defaults",
-    text: "Where a command takes a model or map number, leaving it out acts on the active molecule, which is usually the one you mean. Where it takes residues, leaving them out acts on the residue at the centre of the screen.",
-  },
-  {
-    title: "Completion from what is loaded",
-    text: "[[Tab]] fills in what it can and offers the live candidates: the models and maps actually loaded, the chains and ligands in them, the colours available and the files on disk.",
-  },
-  {
-    title: "Documentation that cannot drift",
-    text: "Every command is a small Python function that carries its own help text and examples. The in-app `help`, the reference in the Coot repository and the command pages on this site are all generated from it.",
-  },
-];
-
 export const categoryNotes: Record<string, CategoryNote> = {
   look: {
     blurb: "Showing, hiding and colouring models, maps and selections.",
-    highlights: ["show_representation", "colour_selection", "hide_selection"],
+    highlights: ["colour_selection", "hide_selection", "show_ribbons"],
   },
   rendering: {
     blurb:
@@ -85,7 +60,7 @@ export const categoryNotes: Record<string, CategoryNote> = {
   check: {
     blurb:
       "Validation of the model, from Ramachandran outliers to unmodelled density.",
-    highlights: ["check_clashes", "validate_unmodelled_blobs", "score_residue"],
+    highlights: ["check_model", "check_clashes", "find_blobs"],
   },
   maps: {
     blurb: "Contouring, colouring and smoothing maps.",

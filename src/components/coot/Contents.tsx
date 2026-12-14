@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSectionViews } from "../../analytics";
 
 export interface ContentsGroup {
@@ -26,9 +26,12 @@ function useCurrentSection(ids: string[]) {
 
 /** The sticky "on this page" sidebar, shown on wide screens. */
 export default function Contents({ groups }: { groups: ContentsGroup[] }) {
-  const [ids] = useState(() =>
-    groups.flatMap((group) => group.links.map((link) => link.id)),
-  );
+  // Keyed on the ids themselves, so a new list (another Coot version) is
+  // picked up but an equal one does not restart the scroll tracking.
+  const key = groups
+    .flatMap((group) => group.links.map((link) => link.id))
+    .join(" ");
+  const ids = useMemo(() => key.split(" "), [key]);
   const current = useCurrentSection(ids);
   useSectionViews("section-view", ids);
   useEffect(() => {
