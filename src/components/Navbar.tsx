@@ -4,6 +4,7 @@ import {
   DisclosurePanel,
 } from "@headlessui/react";
 import { site } from "../data/site";
+import { currentPath } from "../location";
 import { CloseIcon, MailIcon, MenuIcon } from "./icons";
 
 const links = [
@@ -15,8 +16,6 @@ const links = [
 
 const coot = { href: "/coot/", label: "Coot", logo: "/coot-logo.png" };
 
-const path = window.location.pathname;
-
 // The current page is marked by an accent bar along the bottom of the header.
 const desktopLink =
   "-mb-px flex items-center border-b-2 border-transparent pt-0.5 text-sm font-medium text-muted transition-colors hover:text-ink aria-[current=page]:border-accent aria-[current=page]:text-ink";
@@ -24,7 +23,7 @@ const mobileLink =
   "rounded-md px-3 py-3 text-base font-medium text-muted transition-colors hover:bg-raised hover:text-ink aria-[current=page]:bg-raised aria-[current=page]:text-ink";
 
 function isCurrent(href: string) {
-  return !href.startsWith("/#") && path.startsWith(href);
+  return !href.startsWith("/#") && currentPath().startsWith(href);
 }
 
 export default function Navbar() {

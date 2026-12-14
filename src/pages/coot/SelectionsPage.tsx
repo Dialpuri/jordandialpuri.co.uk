@@ -36,8 +36,7 @@ export default function SelectionsPage() {
                   natural language syntax.
                 </p>
                 <p className="mt-6 text-lg leading-relaxed text-muted">
-                  Typing{" "}
-                  <span className={halo}>residues near the ligand</span> {" "}
+                  Typing <span className={halo}>residues near the ligand</span>{" "}
                   highlights those atoms, which are then ready to be refined,
                   saved or deleted.
                 </p>

@@ -1,10 +1,5 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
 import "./index.css";
+import { mount } from "./mount";
 import PresentationsPage from "./PresentationsPage.tsx";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <PresentationsPage />
-  </StrictMode>,
-);
+mount(<PresentationsPage />);

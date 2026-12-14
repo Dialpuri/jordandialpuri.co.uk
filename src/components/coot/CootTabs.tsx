@@ -1,13 +1,14 @@
+import { currentPath } from "../../location";
+
 const tabs = [
   { href: "/coot/", label: "Overview" },
   { href: "/coot/selections/", label: "Selections" },
   { href: "/coot/commands/", label: "Commands" },
 ];
 
-const path = window.location.pathname.replace(/index\.html$/, "");
-
 /** Switches between the Coot pages, in place of the eyebrow above each title. */
 export default function CootTabs() {
+  const path = currentPath();
   return (
     <nav
       aria-label="Coot pages"

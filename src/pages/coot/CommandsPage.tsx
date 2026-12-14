@@ -20,11 +20,6 @@ import {
   releaseUrl,
 } from "../../data/coot/versions";
 
-// ?version=1.3.5 opens that release, so it can be linked to.
-const requested = findRelease(
-  new URLSearchParams(window.location.search).get("version"),
-);
-
 function showInUrl(id: string) {
   const url = new URL(window.location.href);
   if (id === development) url.searchParams.delete("version");
@@ -79,7 +74,15 @@ function ReleaseNote({
 }
 
 export default function CommandsPage() {
-  const [versionId, setVersionId] = useState(requested?.id ?? development);
+  // Starts on development, as the pre-rendered page does. A linked release
+  // (?version=1.3.5) is read from the URL once the page is running.
+  const [versionId, setVersionId] = useState(development);
+  useEffect(() => {
+    const requested = findRelease(
+      new URLSearchParams(window.location.search).get("version"),
+    );
+    if (requested) setVersionId(requested.id);
+  }, []);
   // The list on screen, kept until the chosen version has loaded.
   const [shown, setShown] = useState<{
     id: string;
