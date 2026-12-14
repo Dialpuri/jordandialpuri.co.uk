@@ -1,12 +1,12 @@
 import { Fragment } from "react";
 
-const TOKEN = /(`[^`]+`|\*\*[^*]+\*\*|\[\[[^\]]+\]\])/;
+const token = /(`[^`]+`|\*\*[^*]+\*\*|\[\[[^\]]+\]\])/;
 
 /** Renders the inline markup used in data/coot/guide.ts. */
 export default function Rich({ text }: { text: string }) {
   return (
     <>
-      {text.split(TOKEN).map((part, i) => {
+      {text.split(token).map((part, i) => {
         if (part.startsWith("`") && part.endsWith("`") && part.length > 1)
           return (
             <code key={i} className="code-inline">

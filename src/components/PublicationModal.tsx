@@ -72,6 +72,9 @@ export default function PublicationModal(props: {
                 href={publication.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-umami-event="paper-view"
+                data-umami-event-title={publication.title}
+                data-umami-event-location="abstract"
                 className="btn-primary shrink-0 px-3 py-2 text-xs"
               >
                 View paper

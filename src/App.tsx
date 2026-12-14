@@ -6,8 +6,12 @@ import Publications from "./components/Publications";
 import Timeline from "./components/Timeline";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import { useSectionViews } from "./analytics";
+
+const sections = ["software", "publications", "experience", "contact"];
 
 export default function App() {
+  useSectionViews("section-view", sections);
 
   useLayoutEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));

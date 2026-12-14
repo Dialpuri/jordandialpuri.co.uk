@@ -2,21 +2,25 @@ import { useState } from "react";
 import { guide, type Block } from "../../data/coot/guide";
 import AndDemo from "./AndDemo";
 import Rich from "./Rich";
+import { useTrackedSearch } from "../../analytics";
 
-const tableWrap = "mt-6 overflow-x-auto rounded-xl border border-line bg-surface";
-const th = "bg-raised px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-faint";
-const td = "border-t border-line px-4 py-2.5 align-top";
+const tableWrapper =
+  "mt-6 overflow-x-auto rounded-xl border border-line bg-surface";
+const headerCell =
+  "bg-raised px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-faint";
+const bodyCell = "border-t border-line px-4 py-2.5 align-top";
 
 function Table({ block }: { block: Extract<Block, { table: unknown }> }) {
   const [query, setQuery] = useState("");
-  const q = query.trim().toLowerCase();
-  const rows = q
-    ? block.rows.filter((row) => row.join(" ").toLowerCase().includes(q))
+  const trimmed = query.trim().toLowerCase();
+  const rows = trimmed
+    ? block.rows.filter((row) => row.join(" ").toLowerCase().includes(trimmed))
     : block.rows;
+  useTrackedSearch("selection-word-search", query, rows.length);
 
   return (
     <>
-      {block.filter && (
+      {block.filter ? (
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <input
             type="search"
@@ -26,23 +30,23 @@ function Table({ block }: { block: Extract<Block, { table: unknown }> }) {
             aria-label="Filter the word list"
             className="w-full max-w-sm rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-faint focus:border-accent"
           />
-          {q && (
+          {trimmed ? (
             <output className="text-sm text-faint">
               {rows.length
                 ? `${rows.length} of ${block.rows.length}`
                 : `Nothing in the table matches "${query.trim()}"`}
             </output>
-          )}
+          ) : null}
         </div>
-      )}
-      <div className={tableWrap}>
+      ) : null}
+      <div className={tableWrapper}>
         <table className="w-full border-collapse text-sm leading-relaxed">
           <thead>
             <tr>
-              <th scope="col" className={th}>
+              <th scope="col" className={headerCell}>
                 <Rich text={block.table[0]} />
               </th>
-              <th scope="col" className={th}>
+              <th scope="col" className={headerCell}>
                 <Rich text={block.table[1]} />
               </th>
             </tr>
@@ -50,10 +54,10 @@ function Table({ block }: { block: Extract<Block, { table: unknown }> }) {
           <tbody>
             {rows.map(([a, b]) => (
               <tr key={a}>
-                <td className={`${td} text-ink sm:w-[34%]`}>
+                <td className={`${bodyCell} text-ink sm:w-[34%]`}>
                   <Rich text={a} />
                 </td>
-                <td className={`${td} text-muted`}>
+                <td className={`${bodyCell} text-muted`}>
                   <Rich text={b} />
                 </td>
               </tr>
@@ -86,7 +90,7 @@ function BlockView({ block }: { block: Block }) {
         {block.examples.map(([example, gloss]) => (
           <div key={example} className="flex flex-wrap gap-x-6">
             <span className="text-ink">{example}</span>
-            {gloss && <span className="text-faint">{gloss}</span>}
+            {gloss ? <span className="text-faint">{gloss}</span> : null}
           </div>
         ))}
       </pre>

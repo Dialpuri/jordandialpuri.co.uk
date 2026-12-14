@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { track } from "../../analytics";
 import { loadedFile, replay } from "../../data/coot/terminal";
 import { complete, names } from "./completion";
 
-type Line = { kind: "cmd" | "out" | "err" | "options"; text: string; options?: string[] };
+interface Line {
+  kind: "cmd" | "out" | "err" | "options";
+  text: string;
+  options?: string[];
+}
 
 const outputs = new Map(replay);
 
@@ -20,6 +25,8 @@ export default function Terminal() {
   const [playing, setPlaying] = useState<string | null>(null);
   const history = useRef<string[]>([]);
   const historyIndex = useRef(0);
+  // Tab presses since the last command, reported with it.
+  const completions = useRef(0);
   const typing = useRef<number>();
   const screen = useRef<HTMLDivElement>(null);
 
@@ -31,7 +38,7 @@ export default function Terminal() {
 
   const print = (...more: Line[]) => setLines((prev) => [...prev, ...more]);
 
-  function run(text: string) {
+  function run(text: string, source: "typed" | "replay") {
     const command = text.trim();
     if (!command) return;
     history.current.push(command);
@@ -41,6 +48,13 @@ export default function Terminal() {
       const named = /^create selection called (\S+)/.exec(command);
       if (named && !names.includes(named[1])) names.push(named[1]);
     }
+    track("terminal-run", {
+      command: command.slice(0, 200),
+      source,
+      captured: Boolean(out),
+      completions: completions.current,
+    });
+    completions.current = 0;
     print(
       { kind: "cmd", text: command },
       out
@@ -56,6 +70,7 @@ export default function Terminal() {
     const past = history.current;
     if (event.key === "Tab" && !event.shiftKey) {
       event.preventDefault();
+      completions.current += 1;
       const result = complete(value);
       setValue(result.text);
       if (result.options.length)
@@ -75,7 +90,7 @@ export default function Terminal() {
     window.clearInterval(typing.current);
     setPlaying(command);
     if (reduceMotion()) {
-      run(command);
+      run(command, "replay");
       return;
     }
     let i = 0;
@@ -84,7 +99,7 @@ export default function Terminal() {
       if (i >= command.length) {
         window.clearInterval(typing.current);
         window.setTimeout(() => {
-          run(command);
+          run(command, "replay");
           setValue("");
         }, 220);
       }
@@ -107,9 +122,12 @@ export default function Terminal() {
           {lines.map((line, i) =>
             line.kind === "options" ? (
               <div key={i} className="mb-1.5 text-term-dim">
-                {line.options!.map((o, j) => (
-                  <span key={j} className="mr-3 inline-block text-[#f7b4e1]">
-                    {o}
+                {line.options!.map((option) => (
+                  <span
+                    key={option}
+                    className="mr-3 inline-block text-term-option"
+                  >
+                    {option}
                   </span>
                 ))}
               </div>
@@ -121,7 +139,7 @@ export default function Terminal() {
             ) : (
               <div
                 key={i}
-                className={`mb-2.5 ${line.kind === "err" ? "text-[#ffb4a8]" : "text-[#b9c7d6]"}`}
+                className={`mb-2.5 ${line.kind === "err" ? "text-term-error" : "text-term-output"}`}
               >
                 {line.text}
               </div>
@@ -133,7 +151,7 @@ export default function Terminal() {
           className="flex items-center gap-2 px-4 pb-3.5 pt-2.5 focus-within:bg-white/[0.03]"
           onSubmit={(event) => {
             event.preventDefault();
-            run(value);
+            run(value, "typed");
             setValue("");
           }}
         >
@@ -156,8 +174,8 @@ export default function Terminal() {
           <kbd className="rounded border border-white/20 px-1 text-term-ink">
             Tab
           </kbd>{" "}
-          to complete, as in Coot. Commands captured from a real
-          session replay their actual output.
+          to complete, as in Coot. Commands captured from a real session replay
+          their actual output.
         </p>
       </div>
 

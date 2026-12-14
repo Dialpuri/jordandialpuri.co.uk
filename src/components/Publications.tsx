@@ -45,6 +45,9 @@ function ThesisCard({ publication }: { publication: Publication }) {
           href={publication.url}
           target="_blank"
           rel="noopener noreferrer"
+          data-umami-event="paper-view"
+          data-umami-event-title={publication.title}
+          data-umami-event-location="thesis"
           className="btn-primary"
         >
           View thesis
@@ -54,6 +57,8 @@ function ThesisCard({ publication }: { publication: Publication }) {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
+            data-umami-event="abstract-open"
+            data-umami-event-title={publication.title}
             className="btn-secondary"
           >
             Read abstract
@@ -101,6 +106,8 @@ function PublicationRow({ publication }: { publication: Publication }) {
               type="button"
               onClick={() => setModalOpen(true)}
               aria-label={`Read abstract of ${publication.title}`}
+              data-umami-event="abstract-open"
+              data-umami-event-title={publication.title}
               className="rounded-md text-sm font-semibold text-accent hover:underline"
             >
               Read abstract
@@ -111,6 +118,9 @@ function PublicationRow({ publication }: { publication: Publication }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`View paper: ${publication.title}`}
+            data-umami-event="paper-view"
+            data-umami-event-title={publication.title}
+            data-umami-event-location="list"
             className="inline-flex items-center gap-1 rounded-md text-sm font-semibold text-accent hover:underline"
           >
             View paper
@@ -157,6 +167,9 @@ export default function Publications() {
               href={site.scholar}
               target="_blank"
               rel="noopener noreferrer"
+              data-umami-event="social-click"
+              data-umami-event-network="Google Scholar"
+              data-umami-event-location="publications"
               className="font-semibold text-accent hover:underline"
             >
               Google Scholar
@@ -164,6 +177,8 @@ export default function Publications() {
             . Slides from talks and workshop lectures are on the{" "}
             <a
               href="/presentations/"
+              data-umami-event="presentations-link"
+              data-umami-event-location="publications"
               className="font-semibold text-accent hover:underline"
             >
               presentations page
