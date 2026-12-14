@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One entry per page. Add new pages here as well as to vite.config.ts. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://jordandialpuri.co.uk/</loc>
+  </url>
+  <url>
+    <loc>https://jordandialpuri.co.uk/presentations/</loc>
+  </url>
+  <url>
+    <loc>https://jordandialpuri.co.uk/coot/</loc>
+  </url>
+  <url>
+    <loc>https://jordandialpuri.co.uk/coot/selections/</loc>
+  </url>
+  <url>
+    <loc>https://jordandialpuri.co.uk/coot/commands/</loc>
+  </url>
+</urlset>
