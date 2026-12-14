@@ -26,3 +26,6 @@ next-env.d.ts
 *.njsproj
 *.sln
 *.sw?
+
+# Written by `next dev`
+AGENTS.md
