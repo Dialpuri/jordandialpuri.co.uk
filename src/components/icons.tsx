@@ -29,6 +29,21 @@ export function ScholarIcon({ className = base }: IconProps) {
   );
 }
 
+/** The ORCID iD mark: "iD" cut out of a circle, in one colour like the others. */
+export function OrcidIcon({ className = base }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      fillRule="evenodd"
+      aria-hidden="true"
+    >
+      <path d="M12 1a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z M7.82 6.11a1.05 1.05 0 1 0 0 2.1a1.05 1.05 0 1 0 0-2.1Z M6.94 9.36h1.76v8.14H6.94Z M10.24 9.36h3.41a4.07 4.07 0 0 1 0 8.14h-3.41Z M11.89 10.9h1.76a2.53 2.53 0 0 1 0 5.06h-1.76Z" />
+    </svg>
+  );
+}
+
 export function LinkedInIcon({ className = base }: IconProps) {
   return (
     <svg

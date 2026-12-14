@@ -42,6 +42,8 @@ function PresentationCard({ presentation }: { presentation: Presentation }) {
         <a
           href={presentation.file}
           download
+          data-umami-event="slides-download"
+          data-umami-event-title={presentation.title}
           className="btn-primary"
           aria-label={`Download slides: ${presentation.title} (PDF, ${presentation.sizeMb} MB)`}
         >
@@ -52,6 +54,8 @@ function PresentationCard({ presentation }: { presentation: Presentation }) {
           href={presentation.file}
           target="_blank"
           rel="noopener noreferrer"
+          data-umami-event="slides-open"
+          data-umami-event-title={presentation.title}
           className="btn-secondary"
           aria-label={`Open slides in a new tab: ${presentation.title}`}
         >

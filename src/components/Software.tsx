@@ -1,14 +1,22 @@
 import { useState } from "react";
 import { projects, skills, type Project } from "../data/projects";
+import { track } from "../analytics";
 import { ArrowUpRightIcon, CheckIcon, CopyIcon } from "./icons";
 
-function InstallLine({ command }: { command: string }) {
+function InstallLine({
+  command,
+  project,
+}: {
+  command: string;
+  project: string;
+}) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(command);
       setCopied(true);
+      track("install-copy", { project });
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
       // Clipboard is unavailable over plain HTTP or when blocked; the
@@ -64,7 +72,9 @@ function ProjectCard({ project }: { project: Project }) {
         {project.detail}
       </p>
 
-      {project.install ? <InstallLine command={project.install} /> : null}
+      {project.install ? (
+        <InstallLine command={project.install} project={project.name} />
+      ) : null}
 
       <ul className="mt-5 flex flex-wrap gap-2 mb-3">
         {project.tags.map((tag) => (
@@ -79,9 +89,13 @@ function ProjectCard({ project }: { project: Project }) {
           <a
             key={link.url}
             href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(link.url.startsWith("/")
+              ? {}
+              : { target: "_blank", rel: "noopener noreferrer" })}
             aria-label={`${project.name}: ${link.label}`}
+            data-umami-event="project-link"
+            data-umami-event-project={project.name}
+            data-umami-event-link={link.label}
             className="inline-flex items-center gap-1 rounded-md text-sm font-semibold text-accent hover:underline"
           >
             {link.label}

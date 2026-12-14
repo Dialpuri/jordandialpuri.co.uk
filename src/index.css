@@ -2,6 +2,10 @@
 
 @source "../index.html";
 @source "../presentations/index.html";
+@source "../coot/index.html";
+@source "../coot/selections/index.html";
+@source "../coot/commands/index.html";
+
 @theme {
   --color-bg: rgb(var(--c-bg));
   --color-surface: rgb(var(--c-surface));
@@ -13,6 +17,18 @@
   --color-accent: rgb(var(--c-accent));
   --color-accent-ink: rgb(var(--c-accent-ink));
   --color-accent-soft: rgb(var(--c-accent-soft));
+  /* Coot draws its selections with a pink halo; the Coot pages reuse it. */
+  --color-halo: rgb(var(--c-halo));
+  --color-halo-soft: rgb(var(--c-halo-soft));
+  --color-term: #17222e;
+  --color-term-ink: #dfe6ee;
+  --color-term-dim: #8796a8;
+  --color-term-output: #b9c7d6;
+  /* Tab option colours, as _KIND_COLOURS in Coot's coot_command_interface.py. */
+  --color-term-value: #3584e4;
+  --color-term-selection: #26a269;
+  --color-term-name: #9141ac;
+  --color-term-error: #ffb4a8;
 
   --font-display: "Barlow", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -48,6 +64,8 @@
     --c-accent: 47 76 99;
     --c-accent-ink: 255 255 255;
     --c-accent-soft: 231 244 254;
+    --c-halo: 242 89 191;
+    --c-halo-soft: 253 232 246;
   }
 
   html {
@@ -115,4 +133,12 @@
 
 @utility chip {
   @apply inline-flex items-center rounded bg-accent-soft px-2 py-1 font-mono text-[0.68rem] font-medium text-accent;
+}
+
+@utility code-inline {
+  @apply rounded bg-accent-soft px-1.5 py-0.5 font-mono text-[0.85em] text-accent;
+}
+
+@utility key {
+  @apply rounded border border-b-2 border-line bg-surface px-1.5 py-0.5 font-mono text-[0.8em] text-ink;
 }

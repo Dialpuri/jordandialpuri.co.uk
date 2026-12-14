@@ -13,6 +13,7 @@ export default function Footer() {
             href="https://github.com/Dialpuri/jordandialpuri.co.uk"
             target="_blank"
             rel="noopener noreferrer"
+            data-umami-event="source-click"
             className="rounded-md hover:text-accent hover:underline"
           >
             here

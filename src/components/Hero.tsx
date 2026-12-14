@@ -7,6 +7,7 @@ import {
   DownloadIcon,
   GitHubIcon,
   LinkedInIcon,
+  OrcidIcon,
   MailIcon,
   ScholarIcon,
 } from "./icons";
@@ -14,6 +15,7 @@ import {
 const socials = [
   { href: site.github, label: "GitHub", Icon: GitHubIcon },
   { href: site.scholar, label: "Google Scholar", Icon: ScholarIcon },
+  { href: site.orcid, label: "ORCID", Icon: OrcidIcon },
   { href: site.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
 ];
 
@@ -82,6 +84,8 @@ export default function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
               href={site.cv}
+              data-umami-event="cv-download"
+              data-umami-event-location="hero"
               className="btn-primary"
               target="_blank"
               rel="noopener noreferrer"
@@ -89,7 +93,12 @@ export default function Hero() {
               <DownloadIcon className="h-4 w-4" />
               Curriculum vitae
             </a>
-            <a href={`mailto:${site.email}`} className="btn-secondary">
+            <a
+              href={`mailto:${site.email}`}
+              data-umami-event="email-click"
+              data-umami-event-location="hero"
+              className="btn-secondary"
+            >
               <MailIcon className="h-4 w-4" />
               Email
             </a>
@@ -102,6 +111,9 @@ export default function Hero() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
+                  data-umami-event="social-click"
+                  data-umami-event-network={label}
+                  data-umami-event-location="hero"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-md text-faint transition-colors hover:bg-raised hover:text-ink"
                 >
                   <Icon />

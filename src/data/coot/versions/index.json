@@ -1,0 +1,31 @@
+{
+  "development": {
+    "commit": "3f3a46c",
+    "date": "2026-12-14",
+    "subject": "Remove sticks/bns commands",
+    "count": 152,
+    "modified": false
+  },
+  "releases": [
+    {
+      "id": "1.3.5",
+      "date": "2026-11-22",
+      "count": 96
+    },
+    {
+      "id": "1.3.4",
+      "date": "2026-10-20",
+      "count": 96
+    },
+    {
+      "id": "1.3.3",
+      "date": "2026-08-13",
+      "count": 96
+    },
+    {
+      "id": "1.3.2",
+      "date": "2026-08-10",
+      "count": 94
+    }
+  ]
+}

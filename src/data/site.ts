@@ -8,6 +8,7 @@ export const site = {
   cv: "/cv.pdf",
   github: "https://github.com/Dialpuri",
   scholar: "https://scholar.google.com/citations?hl=en&user=xz6r-DMAAAAJ",
+  orcid: "https://orcid.org/0000-0002-6205-2661",
   linkedin: "https://linkedin.com/in/jordan-dialpuri",
 } as const;
 
