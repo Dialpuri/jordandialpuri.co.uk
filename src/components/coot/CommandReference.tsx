@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { type Command, type CommandCategory } from "../../data/coot/commands";
 import { categoryNotes } from "../../data/coot/overview";

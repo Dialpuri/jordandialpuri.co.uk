@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { projects, skills, type Project } from "../data/projects";
 import { track } from "../analytics";

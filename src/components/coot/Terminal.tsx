@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { track } from "../../analytics";
 import { loadedFile, replay } from "../../data/coot/terminal";

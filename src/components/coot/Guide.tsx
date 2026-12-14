@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { guide, type Block } from "../../data/coot/guide";
 import AndDemo from "./AndDemo";

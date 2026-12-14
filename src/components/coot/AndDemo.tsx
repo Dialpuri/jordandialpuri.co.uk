@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { demoPhrases, demoResidues } from "../../data/coot/guide";
 import Rich from "./Rich";

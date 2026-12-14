@@ -1,10 +1,6 @@
 @import "tailwindcss";
 
-@source "../index.html";
-@source "../presentations/index.html";
-@source "../coot/index.html";
-@source "../coot/selections/index.html";
-@source "../coot/commands/index.html";
+@source "./app";
 
 @theme {
   --color-bg: rgb(var(--c-bg));
