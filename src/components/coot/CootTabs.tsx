@@ -1,14 +1,17 @@
-import { currentPath } from "../../location";
+"use client";
+
+import { usePathname } from "next/navigation";
 
 const tabs = [
   { href: "/coot/", label: "Overview" },
   { href: "/coot/selections/", label: "Selections" },
+  { href: "/coot/tutorial/", label: "Tutorial" },
   { href: "/coot/commands/", label: "Commands" },
 ];
 
 /** Switches between the Coot pages, in place of the eyebrow above each title. */
 export default function CootTabs() {
-  const path = currentPath();
+  const path = usePathname();
   return (
     <nav
       aria-label="Coot pages"

@@ -18,7 +18,7 @@ const entries: Entry[] = [
     org: "MRC Laboratory of Molecular Biology, Cambridge",
     period: "April 2026 — Present",
     points: [
-        "Integrating deep learning methods developed during doctorate into Coot to advance model-building capabilities for nucleic acid and carbohydrates.",
+      "Integrating deep learning methods developed during doctorate into Coot to advance model-building capabilities for nucleic acid and carbohydrates.",
       "Combined quantum chemical calculations of conformational states with Bayesian statistics to aid automated model building of carbohydrates.",
       "Implemented command line interface to Coot to increase efficiency in structural modelling and visualisation.",
       "Invited to teach Coot and model building at international structural biology workshop.",

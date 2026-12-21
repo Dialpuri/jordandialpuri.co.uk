@@ -1,10 +1,12 @@
+"use client";
+
 import {
   Disclosure,
   DisclosureButton,
   DisclosurePanel,
 } from "@headlessui/react";
 import { site } from "../data/site";
-import { currentPath } from "../location";
+import { usePathname } from "next/navigation";
 import { CloseIcon, MailIcon, MenuIcon } from "./icons";
 
 const links = [
@@ -22,11 +24,12 @@ const desktopLink =
 const mobileLink =
   "rounded-md px-3 py-3 text-base font-medium text-muted transition-colors hover:bg-raised hover:text-ink aria-[current=page]:bg-raised aria-[current=page]:text-ink";
 
-function isCurrent(href: string) {
-  return !href.startsWith("/#") && currentPath().startsWith(href);
+function isCurrent(href: string, path: string) {
+  return !href.startsWith("/#") && path.startsWith(href);
 }
 
 export default function Navbar() {
+  const path = usePathname();
   return (
     <Disclosure
       as="header"
@@ -54,7 +57,7 @@ export default function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  aria-current={isCurrent(link.href) ? "page" : undefined}
+                  aria-current={isCurrent(link.href, path) ? "page" : undefined}
                   data-umami-event="nav-click"
                   data-umami-event-link={link.label}
                   className={desktopLink}
@@ -64,7 +67,7 @@ export default function Navbar() {
               ))}
               <a
                 href={coot.href}
-                aria-current={isCurrent(coot.href) ? "page" : undefined}
+                aria-current={isCurrent(coot.href, path) ? "page" : undefined}
                 data-umami-event="nav-click"
                 data-umami-event-link={coot.label}
                 className={`${desktopLink} gap-2`}
@@ -105,7 +108,7 @@ export default function Navbar() {
                   key={link.href}
                   as="a"
                   href={link.href}
-                  aria-current={isCurrent(link.href) ? "page" : undefined}
+                  aria-current={isCurrent(link.href, path) ? "page" : undefined}
                   data-umami-event="nav-click"
                   data-umami-event-link={link.label}
                   data-umami-event-menu="mobile"
@@ -117,7 +120,7 @@ export default function Navbar() {
               <DisclosureButton
                 as="a"
                 href={coot.href}
-                aria-current={isCurrent(coot.href) ? "page" : undefined}
+                aria-current={isCurrent(coot.href, path) ? "page" : undefined}
                 data-umami-event="nav-click"
                 data-umami-event-link={coot.label}
                 data-umami-event-menu="mobile"

@@ -1,5 +1,7 @@
+"use client";
+
 import { useState } from "react";
-import { guide, type Block } from "../../data/coot/guide";
+import { guide, type Block, type GuideSection } from "../../data/coot/guide";
 import AndDemo from "./AndDemo";
 import Rich from "./Rich";
 import { useTrackedSearch } from "../../analytics";
@@ -69,16 +71,60 @@ function Table({ block }: { block: Extract<Block, { table: unknown }> }) {
   );
 }
 
-function BlockView({ block }: { block: Block }) {
+/**
+ * A screenshot of the Coot window. With several (a before and after), one is
+ * shown at a time and buttons with their labels switch between them, so the
+ * pictures line up exactly.
+ */
+function Figure({ block }: { block: Extract<Block, { figure: unknown }> }) {
+  const [shown, setShown] = useState(0);
+  const [name, alt] = block.figure[shown];
+  return (
+    <figure className="mt-6">
+      {block.figure.length > 1 ? (
+        <div
+          role="group"
+          aria-label="Choose a picture"
+          className="mb-3 inline-flex rounded-md border border-line bg-surface p-0.5 text-sm"
+        >
+          {block.figure.map(([key, , label], i) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={i === shown}
+              onClick={() => setShown(i)}
+              data-umami-event="tutorial-figure"
+              data-umami-event-picture={key}
+              className="rounded px-3 py-1 text-muted transition-colors hover:text-ink aria-pressed:bg-raised aria-pressed:font-medium aria-pressed:text-ink"
+            >
+              {label ?? `Picture ${i + 1}`}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <img
+        src={`/coot/tutorial/${name}.webp`}
+        alt={alt}
+        width={1600}
+        height={1220}
+        loading="lazy"
+        decoding="async"
+        className="block h-auto w-full rounded-xl border border-line"
+      />
+    </figure>
+  );
+}
+
+function BlockView({ block, measure }: { block: Block; measure: string }) {
   if (typeof block === "string")
     return (
-      <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-muted">
+      <p className={`mt-4 ${measure} text-base leading-relaxed text-muted`}>
         <Rich text={block} />
       </p>
     );
   if ("note" in block)
     return (
-      <p className="mt-4 max-w-[68ch] text-sm leading-relaxed text-faint">
+      <p className={`mt-4 ${measure} text-sm leading-relaxed text-faint`}>
         <Rich text={block.note} />
       </p>
     );
@@ -88,8 +134,8 @@ function BlockView({ block }: { block: Block }) {
     return (
       // Drawn like the session panel on /coot/, as typed into Coot.
       <ol className="mt-6 space-y-1.5 overflow-x-auto rounded-xl bg-term px-4 py-4 font-mono text-[13px] leading-relaxed text-term-ink">
-        {block.examples.map(([example, gloss]) => (
-          <li key={example} className="flex flex-wrap gap-x-3">
+        {block.examples.map(([example, gloss], i) => (
+          <li key={i} className="flex flex-wrap gap-x-3">
             <span className="text-white">
               <span aria-hidden="true" className="text-halo">
                 &gt;{" "}
@@ -101,9 +147,10 @@ function BlockView({ block }: { block: Block }) {
         ))}
       </ol>
     );
+  if ("figure" in block) return <Figure block={block} />;
   if ("ladder" in block)
     return (
-      <ol className="mt-6 max-w-[68ch]">
+      <ol className={`mt-6 ${measure}`}>
         {block.ladder.map(([title, detail], i) => (
           <li
             key={title}
@@ -123,7 +170,7 @@ function BlockView({ block }: { block: Block }) {
       </ol>
     );
   return (
-    <dl className="mt-2 max-w-[68ch]">
+    <dl className={`mt-2 ${measure}`}>
       {block.watch.map(([title, detail]) => (
         <div key={title} className="mt-5">
           <dt className="font-semibold text-ink">
@@ -138,10 +185,22 @@ function BlockView({ block }: { block: Block }) {
   );
 }
 
-export default function Guide() {
+/**
+ * Renders guide sections: the selections guide unless others are given. Text
+ * is kept to a readable measure unless `fullWidth`, which lines it up with the
+ * example panels and figures.
+ */
+export default function Guide({
+  sections = guide,
+  fullWidth = false,
+}: {
+  sections?: GuideSection[];
+  fullWidth?: boolean;
+}) {
+  const measure = fullWidth ? "" : "max-w-[68ch]";
   return (
     <>
-      {guide.map((section) => (
+      {sections.map((section) => (
         <section
           key={section.id}
           id={section.id}
@@ -152,7 +211,7 @@ export default function Guide() {
             {section.title}
           </h2>
           {section.blocks.map((block, i) => (
-            <BlockView key={i} block={block} />
+            <BlockView key={i} block={block} measure={measure} />
           ))}
         </section>
       ))}

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import PublicationModal from "./PublicationModal";
 import { publications, type Publication } from "../data/publications";

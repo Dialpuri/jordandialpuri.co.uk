@@ -17,6 +17,11 @@ export type Block =
   | { note: string }
   | { table: [string, string]; rows: [string, string][]; filter?: string }
   | { examples: [string, string?][] }
+  /**
+   * Screenshots in public/coot/tutorial/: [file name without .webp, alt
+   * text, label]. Several are shown one at a time, switched by their labels.
+   */
+  | { figure: [string, string, string?][] }
   | { ladder: [string, string][] }
   | { watch: [string, string][] }
   | { demo: "and" };
@@ -252,15 +257,15 @@ export const guide: GuideSection[] = [
         rows: [
           [
             "`Ramachandran outliers`",
-            "in an improbable region of the Ramachandran plot (below 2%)",
+            "in an improbable region of the Ramachandran plot (below 0.3%)",
           ],
           [
             "`rotamer outliers`",
-            "below the outlier band for their type: 20% (Val, Thr, Ser, Cys, Pro), 10% (Phe, Tyr, Asp, Asn, His, Trp), 2.5% (Lys, Arg) and 5% for the rest",
+            "whose side chain rotamer is below 1% likely, the same rule as Coot's Validation Outliers",
           ],
           [
             "`clashes`",
-            "in an atom overlap larger than 1 Å³, not counting H-bonds",
+            "in an atom overlap of 1.2 Å³ or more, not counting H-bonds",
           ],
           [
             "`poorly fitting residues`",
@@ -279,7 +284,7 @@ export const guide: GuideSection[] = [
     id: "keeping",
     title: "Keeping a selection",
     blocks: [
-      "`select …` replaces the **current selection** and draws a pink halo around it. `create selection called pocket with …` saves the atoms under a name and makes them the current selection. The name can then be used anywhere a selection is accepted, including inside other selections such as `pocket and side chains`. The halo colour can be changed with `set the halo colour to yellow`.",
+      "`select …` replaces the **current selection** and draws a pink halo around it. `create selection called pocket with …` saves the atoms under a name and makes them the current selection. The name can then be used anywhere a selection is accepted, including inside other selections such as `pocket and side chains`. The halo colour can be changed with `set the halo colour to yellow`, and `set the selection style to outline` draws a green outline instead of halos.",
       {
         examples: [
           ["create selection called pocket with residues within 4 Å of GOL"],

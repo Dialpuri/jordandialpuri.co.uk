@@ -1,9 +1,9 @@
 {
   "development": {
-    "commit": "3f3a46c",
-    "date": "2026-12-14",
-    "subject": "Remove sticks/bns commands",
-    "count": 152,
+    "commit": "dc85269",
+    "date": "2026-12-18",
+    "subject": "Updated docs",
+    "count": 156,
     "modified": false
   },
   "releases": [
