@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 const tabs = [
   { href: "/coot/", label: "Overview" },
   { href: "/coot/selections/", label: "Selections" },
+  { href: "/coot/tutorial/", label: "Tutorial" },
   { href: "/coot/commands/", label: "Commands" },
 ];
 

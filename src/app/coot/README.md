@@ -1,11 +1,12 @@
 # Coot pages: maintenance guide
 
-The Coot section of the site is three pages about the Coot command terminal:
+The Coot section of the site is four pages about the Coot command terminal:
 
 | URL                 | Page component       | What it is                                                       |
 | ------------------- | -------------------- | ---------------------------------------------------------------- |
 | `/coot/`            | `OverviewPage.tsx`   | What the terminal is, with highlights from each command category |
 | `/coot/selections/` | `SelectionsPage.tsx` | The selection language guide, with a live demo terminal          |
+| `/coot/tutorial/`   | `TutorialPage.tsx`   | Coot 1 Tutorial 1 done entirely with commands                    |
 | `/coot/commands/`   | `CommandsPage.tsx`   | Every command, generated from Coot, with a version dropdown      |
 
 Most of the content comes from Coot itself, so the site has to be **synced** whenever Coot changes. This document covers how to do that, and everything to check afterwards so the pages never show a command Coot no longer accepts.
@@ -40,19 +41,20 @@ src/app/coot/
   page.tsx                      Route for /coot/: metadata, JSON-LD, renders OverviewPage
   selections/page.tsx           Route for /coot/selections/
   commands/page.tsx             Route for /coot/commands/
-  OverviewPage.tsx, SelectionsPage.tsx, CommandsPage.tsx
+  tutorial/page.tsx             Route for /coot/tutorial/
+  OverviewPage.tsx, SelectionsPage.tsx, CommandsPage.tsx, TutorialPage.tsx
   README.md                     This file
 
 src/data/pages.ts               Each page's title, description, social cards and JSON-LD
 
 src/components/coot/
-  CootTabs.tsx                  The "COOT / OVERVIEW SELECTIONS COMMANDS" switcher
+  CootTabs.tsx                  The "COOT / OVERVIEW SELECTIONS TUTORIAL COMMANDS" switcher
   PageHeader.tsx                Switcher + title + lede (used by the Commands page)
   Contents.tsx                  Sticky "on this page" sidebar
   CommandReference.tsx          The searchable command list
   VersionSelect.tsx             The Commands page version dropdown
   UnreleasedVersion.tsx         "Development · not yet in a release" marker (Selections page)
-  Guide.tsx                     Renders the selections guide from guide.ts
+  Guide.tsx                     Renders guide sections (guide.ts, or tutorial.ts via `sections`)
   AndDemo.tsx                   The interactive "and" demo in the guide
   Terminal.tsx                  The demo terminal on the Selections page
   completion.ts                 Browser copy of Coot's Tab completion
@@ -66,6 +68,7 @@ src/data/coot/
   versions.ts                   Loads releases, the Alpha rule, date formatting
   guide.ts                      HAND-WRITTEN. All text of the selections guide
   overview.ts                   HAND-WRITTEN. Overview session, category blurbs, highlights
+  tutorial.ts                   HAND-WRITTEN. The tutorial, with screenshots in public/coot/tutorial/
   terminal.ts                   HAND-WRITTEN from Coot output. Demo terminal data
 
 scripts/sync-coot-commands.py   The sync script (`npm run sync:coot`)
@@ -174,7 +177,7 @@ A sync can break hand-written content without any build error. Check each of the
    ```
    Replace any missing name with another command from the same category.
 2. **New or renamed categories.** `categoryNotes` is keyed by category `id`. A new category gets no blurb or highlights until an entry is added. A renamed category loses its entry.
-3. **Commands quoted in prose.** `guide.ts` (tables and examples) and `overview.ts` (`session`, `selectionExamples`) quote commands as text. Search for anything that was removed or reworded, for example:
+3. **Commands quoted in prose.** `guide.ts` (tables and examples), `overview.ts` (`session`, `selectionExamples`) and `tutorial.ts` quote commands as text. Search for anything that was removed or reworded, for example:
    ```bash
    grep -rn "show the ligand as" src/data/coot src/app/coot src/components/coot
    ```
@@ -397,7 +400,21 @@ print("@@ unmatched:", bad or "none")
 coot.coot_real_exit(0)
 ```
 
-### 7.5 Example blocks in the guide
+### 7.5 The tutorial
+
+`src/data/coot/tutorial.ts` uses the same sections and blocks as `guide.ts`, plus `{ figure: [[name, alt, label?], ...] }`, a screenshot of the Coot window from `public/coot/tutorial/<name>.webp`. A figure with several pictures (a before and an after) shows one at a time, switched by their labels. Each step is an `examples` block with its commands, followed by a figure showing them typed into the Command terminal with Coot's replies.
+
+The screenshots come from **one session in a freshly started Coot, in page order**, from `load tutorial` onwards. Molecule numbers (the sulfate is 4, the fetched 3GP 5, the fitted 3GP 7), outlier lists and blob numbers all depend on what came before, and they differ from a headless run. So if any step changes, the whole session is run again and every picture retaken. Numbers quoted in the text are read from the pictures.
+
+To retake them:
+
+1. Start Coot afresh and size the window as before (the pictures are about 1170 x 930 points). Use the Command tab of the bottom panel.
+2. Type each step's commands, then capture just the Coot window without its shadow, for example with `screencapture -x -o -l <window id> name.png` (the window id comes from `CGWindowListCopyWindowInfo`), or Cmd-Shift-4, Space, then Option-click the window.
+3. Convert to WebP at 1600 pixels wide: `cwebp -q 82 -resize 1600 0 name.png -o public/coot/tutorial/name.webp`. The figure component assumes 1600 x 1220, so keep the same window size or update `width` and `height` in `Figure` in `Guide.tsx`.
+
+Fitting a ligand makes it the active model, so commands after the ligand steps name `model 0` explicitly.
+
+### 7.6 Example blocks in the guide
 
 `{ examples: [...] }` blocks in `guide.ts` are drawn as terminals with a `>` prompt, which tells the reader the line can be typed into Coot as it is. So:
 
@@ -512,6 +529,7 @@ Umami events used on the Coot pages. Clicks use `data-umami-event` attributes. S
 | `and-demo`              | Phrase buttons in the "and" demo                             | `phrase`                                                         |
 | `command-version`       | Version dropdown on the Commands page                        | `version`                                                        |
 | `coot-release-link`     | "Coot X.Y.Z" link in the release note                        | `release`                                                        |
+| `tutorial-figure`       | Before and after buttons on a tutorial picture               | `picture`                                                        |
 
 When adding a new interactive element, add an event in the same style and a row to this table.
 

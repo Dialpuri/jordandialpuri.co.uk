@@ -226,3 +226,35 @@ export const cootCommandsHead: PageHead = {
     ],
   },
 };
+
+const cootTutorialDescription =
+  "Coot 1 Tutorial 1, rewritten so that every step is a command typed into Coot's command terminal, with Coot's reply to each.";
+
+export const cootTutorialHead: PageHead = {
+  path: "/coot/tutorial/",
+  title: "The Coot tutorial, in commands — Jordan Dialpuri",
+  description: cootTutorialDescription,
+  openGraphType: "website",
+  image: "https://jordandialpuri.co.uk/memoji.png",
+  structuredData: {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        name: "The Coot tutorial, in commands",
+        url: "https://jordandialpuri.co.uk/coot/tutorial/",
+        description: cootTutorialDescription,
+        inLanguage: "en-GB",
+        author,
+        isPartOf: website,
+        headline: "The Coot tutorial, in commands",
+        about: coot,
+      },
+      breadcrumbs([
+        homeCrumb,
+        cootCrumb,
+        ["Tutorial", "https://jordandialpuri.co.uk/coot/tutorial/"],
+      ]),
+    ],
+  },
+};

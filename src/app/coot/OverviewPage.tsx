@@ -52,12 +52,14 @@ export default function OverviewPage() {
           aria-labelledby="coot-heading"
           className="border-b border-line pb-16 pt-8 sm:pb-20 sm:pt-10"
         >
-          <div className="shell grid items-center gap-12 lg:grid-cols-[5fr_6fr] lg:gap-14">
+          <div className="shell">
+            <CootTabs />
+          </div>
+          <div className="shell mt-6 grid items-center gap-12 lg:grid-cols-[5fr_6fr] lg:gap-14">
             <div>
-              <CootTabs />
               <h1
                 id="coot-heading"
-                className="mt-6 max-w-[16ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-5xl"
+                className="max-w-[16ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-5xl"
               >
                 Model building in Coot, without touching the mouse.
               </h1>
