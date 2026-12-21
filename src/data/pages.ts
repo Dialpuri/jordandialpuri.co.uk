@@ -15,6 +15,8 @@ export interface PageHead {
   openGraphType: "profile" | "website";
   /** Absolute URL of the Open Graph and Twitter image. */
   image: string;
+  /** "summary_large_image" for a wide 1200 x 630 image; defaults to "summary". */
+  twitterCard?: "summary" | "summary_large_image";
   /** schema.org JSON-LD for the page. */
   structuredData: Record<string, unknown>;
 }
@@ -65,13 +67,13 @@ const homeDescription =
 
 export const homeHead: PageHead = {
   path: "/",
-  title:
-    "Jordan Dialpuri — Machine learning and software for structural biology",
+  title: "Jordan Dialpuri — Machine learning for structural biology",
   description: homeDescription,
   socialDescription:
     "Postdoctoral scientist at the MRC Laboratory of Molecular Biology. I develop machine learning methods and software for macromolecular structure determination.",
   openGraphType: "profile",
-  image: "https://jordandialpuri.co.uk/jordandialpuri.png",
+  image: "https://jordandialpuri.co.uk/og-image.png",
+  twitterCard: "summary_large_image",
   structuredData: {
     "@context": "https://schema.org",
     "@type": "Person",

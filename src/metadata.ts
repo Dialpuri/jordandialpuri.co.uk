@@ -18,7 +18,7 @@ export function pageMetadata(head: PageHead): Metadata {
       images: head.image,
     },
     twitter: {
-      card: "summary",
+      card: head.twitterCard ?? "summary",
       title: head.title,
       description: socialDescription,
       images: head.image,
